@@ -1,0 +1,97 @@
+[
+    {
+        "id": "LOOPS_01",
+        "chapter": "loops",
+        "title": "Understand range()",
+        "description": "Understand the start, stop and step parameters of range().",
+        "prerequisites": [],
+        "common_mistakes": {
+            "range_upper_bound": "Including the upper bound",
+            "range_start": "Thinking range starts at 1",
+            "range_step": "Misunderstanding the step parameter"
+        }
+    },
+    {
+        "id": "LOOPS_02",
+        "chapter": "loops",
+        "title": "Use for loops",
+        "description": "Iterate over sequences and use for loops correctly.",
+        "prerequisites": ["LOOPS_01"],
+        "common_mistakes": {
+            "for_iteration": "Confusing elements with their indices",
+            "for_indentation": "Incorrect indentation inside a loop",
+            "for_accumulator": "Resetting the accumulator inside the loop"
+        }
+    },
+    {
+        "id": "LOOPS_03",
+        "chapter": "loops",
+        "title": "Use while loops",
+        "description": "Repeat instructions while a condition is true.",
+        "prerequisites": [],
+        "common_mistakes": {
+            "while_infinite": "Forgetting to update the loop variable",
+            "while_condition": "Using an incorrect stopping condition",
+            "while_initialization": "Incorrect initialization of the loop variable"
+        }
+    },
+    {
+        "id": "LOOPS_04",
+        "chapter": "loops",
+        "title": "Use break and continue",
+        "description": "Control loop execution using break and continue.",
+        "prerequisites": ["LOOPS_02", "LOOPS_03"],
+        "common_mistakes": {
+            "break_continue_confusion": "Confusing break and continue",
+            "break_scope": "Thinking break stops the entire program"
+        }
+    },
+    {
+        "id": "FUNC_01",
+        "chapter": "functions",
+        "title": "Define and call functions",
+        "description": "Define Python functions using def and call them correctly.",
+        "prerequisites": [],
+        "common_mistakes": {
+            "function_call": "Confusing function definition with function execution",
+            "function_parentheses": "Forgetting parentheses when calling a function",
+            "function_indentation": "Incorrect indentation in a function body"
+        }
+    },
+    {
+        "id": "FUNC_02",
+        "chapter": "functions",
+        "title": "Use parameters and arguments",
+        "description": "Understand how values are passed to functions.",
+        "prerequisites": ["FUNC_01"],
+        "common_mistakes": {
+            "parameter_argument": "Confusing parameters and arguments",
+            "argument_order": "Passing positional arguments in the wrong order",
+            "argument_count": "Providing an incorrect number of arguments"
+        }
+    },
+    {
+        "id": "FUNC_03",
+        "chapter": "functions",
+        "title": "Understand print() and return",
+        "description": "Distinguish displaying a value from returning a value to the caller.",
+        "prerequisites": ["FUNC_01"],
+        "common_mistakes": {
+            "print_return_confusion": "Thinking print() returns the displayed value",
+            "return_execution": "Thinking instructions after return are executed",
+            "implicit_none": "Not understanding that a function without return returns None"
+        }
+    },
+    {
+        "id": "FUNC_04",
+        "chapter": "functions",
+        "title": "Understand variable scope",
+        "description": "Distinguish local and global variables in Python.",
+        "prerequisites": ["FUNC_01"],
+        "common_mistakes": {
+            "local_global": "Confusing local and global variables",
+            "local_access": "Trying to access a local variable outside its function",
+            "global_modification": "Misunderstanding global variable modification"
+        }
+    }
+]

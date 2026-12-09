@@ -1,0 +1,289 @@
+[
+    {
+        "exercise_id": "DIAG_01",
+        "objective_id": "LOOPS_01",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "What values does range(4) generate?",
+        "options": [
+            "0, 1, 2, 3",
+            "1, 2, 3, 4",
+            "0, 1, 2, 3, 4"
+        ],
+        "expected_answer": "0, 1, 2, 3",
+        "explanation": "range(4) starts at 0 and excludes 4.",
+        "misconceptions": {
+            "1, 2, 3, 4": "range_start",
+            "0, 1, 2, 3, 4": "range_upper_bound"
+        }
+    },
+    {
+        "exercise_id": "DIAG_02",
+        "objective_id": "LOOPS_01",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What values does range(2, 10, 3) generate?",
+        "options": [
+            "2, 3, 4, 5, 6, 7, 8, 9",
+            "2, 5, 8",
+            "2, 5, 8, 11"
+        ],
+        "expected_answer": "2, 5, 8",
+        "explanation": "The third parameter defines the step. The stop value is excluded.",
+        "misconceptions": {
+            "2, 3, 4, 5, 6, 7, 8, 9": "range_step",
+            "2, 5, 8, 11": "range_upper_bound"
+        }
+    },
+    {
+        "exercise_id": "DIAG_03",
+        "objective_id": "LOOPS_02",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "What does this code print?",
+        "code_snippet": "for x in [10, 20, 30]:\n    print(x)",
+        "options": [
+            "0, 1, 2",
+            "10, 20, 30",
+            "30 only"
+        ],
+        "expected_answer": "10, 20, 30",
+        "explanation": "A for loop iterates directly over the elements of a list.",
+        "misconceptions": {
+            "0, 1, 2": "for_iteration"
+        }
+    },
+    {
+        "exercise_id": "DIAG_04",
+        "objective_id": "LOOPS_02",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "Which initialization correctly calculates the sum of all elements?",
+        "code_snippet": "for x in [1, 2, 3]:\n    total += x",
+        "options": [
+            "Set total = 0 before the loop",
+            "Set total = 0 inside the loop before total += x",
+            "Set total = 0 after the loop"
+        ],
+        "expected_answer": "Set total = 0 before the loop",
+        "explanation": "An accumulator must be initialized before the loop to preserve previous values.",
+        "misconceptions": {
+            "Set total = 0 inside the loop before total += x": "for_accumulator"
+        }
+    },
+    {
+        "exercise_id": "DIAG_05",
+        "objective_id": "LOOPS_03",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "When does a while loop stop normally?",
+        "options": [
+            "When its condition becomes false",
+            "When its condition becomes true",
+            "After exactly one iteration"
+        ],
+        "expected_answer": "When its condition becomes false",
+        "explanation": "A while loop repeats as long as its condition is true.",
+        "misconceptions": {
+            "When its condition becomes true": "while_condition"
+        }
+    },
+    {
+        "exercise_id": "DIAG_06",
+        "objective_id": "LOOPS_03",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What happens when this code runs?",
+        "code_snippet": "i = 0\nwhile i < 3:\n    print(i)",
+        "options": [
+            "It prints 0, 1, 2",
+            "It prints 0 forever",
+            "It prints nothing"
+        ],
+        "expected_answer": "It prints 0 forever",
+        "explanation": "The loop variable is never updated, so the condition remains true.",
+        "misconceptions": {
+            "It prints 0, 1, 2": "while_infinite",
+            "It prints nothing": "while_condition"
+        }
+    },
+    {
+        "exercise_id": "DIAG_07",
+        "objective_id": "LOOPS_04",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "What does break do inside a loop?",
+        "options": [
+            "Stops the nearest enclosing loop",
+            "Skips the current iteration",
+            "Stops the entire program"
+        ],
+        "expected_answer": "Stops the nearest enclosing loop",
+        "explanation": "break exits the nearest enclosing loop.",
+        "misconceptions": {
+            "Skips the current iteration": "break_continue_confusion",
+            "Stops the entire program": "break_scope"
+        }
+    },
+    {
+        "exercise_id": "DIAG_08",
+        "objective_id": "LOOPS_04",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What does this code print?",
+        "code_snippet": "for i in range(4):\n    if i == 2:\n        continue\n    print(i)",
+        "options": [
+            "0, 1",
+            "0, 1, 3",
+            "0, 1, 2, 3"
+        ],
+        "expected_answer": "0, 1, 3",
+        "explanation": "continue skips the remaining instructions of the current iteration.",
+        "misconceptions": {
+            "0, 1": "break_continue_confusion"
+        }
+    },
+    {
+        "exercise_id": "DIAG_09",
+        "objective_id": "FUNC_01",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "How do you call a function named hello?",
+        "options": [
+            "hello",
+            "hello()",
+            "def hello()"
+        ],
+        "expected_answer": "hello()",
+        "explanation": "Parentheses are required to call a function.",
+        "misconceptions": {
+            "hello": "function_parentheses",
+            "def hello()": "function_call"
+        }
+    },
+    {
+        "exercise_id": "DIAG_10",
+        "objective_id": "FUNC_01",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What happens when this code runs?",
+        "code_snippet": "def hello():\n    print('Hello')",
+        "options": [
+            "It prints Hello",
+            "Nothing is printed",
+            "It raises an error"
+        ],
+        "expected_answer": "Nothing is printed",
+        "explanation": "Defining a function does not execute its body.",
+        "misconceptions": {
+            "It prints Hello": "function_call"
+        }
+    },
+    {
+        "exercise_id": "DIAG_11",
+        "objective_id": "FUNC_02",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "In def greet(name), what is name?",
+        "options": [
+            "A parameter",
+            "An argument passed during a call",
+            "The function name"
+        ],
+        "expected_answer": "A parameter",
+        "explanation": "A parameter is a variable declared in a function definition.",
+        "misconceptions": {
+            "An argument passed during a call": "parameter_argument"
+        }
+    },
+    {
+        "exercise_id": "DIAG_12",
+        "objective_id": "FUNC_02",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What is the result of subtract(8, 3)?",
+        "code_snippet": "def subtract(a, b):\n    return a - b",
+        "options": [
+            "-5",
+            "5",
+            "11"
+        ],
+        "expected_answer": "5",
+        "explanation": "Positional arguments are assigned to parameters in order.",
+        "misconceptions": {
+            "-5": "argument_order"
+        }
+    },
+    {
+        "exercise_id": "DIAG_13",
+        "objective_id": "FUNC_03",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "What is the main purpose of return?",
+        "options": [
+            "Display a value on the screen",
+            "Send a value back to the caller",
+            "Restart the function"
+        ],
+        "expected_answer": "Send a value back to the caller",
+        "explanation": "return ends the current function call and returns a value to the caller.",
+        "misconceptions": {
+            "Display a value on the screen": "print_return_confusion"
+        }
+    },
+    {
+        "exercise_id": "DIAG_14",
+        "objective_id": "FUNC_03",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What value is stored in result?",
+        "code_snippet": "def calculate():\n    print(5)\n\nresult = calculate()",
+        "options": [
+            "5",
+            "None",
+            "0"
+        ],
+        "expected_answer": "None",
+        "explanation": "A function without an explicit return statement returns None.",
+        "misconceptions": {
+            "5": "print_return_confusion",
+            "0": "implicit_none"
+        }
+    },
+    {
+        "exercise_id": "DIAG_15",
+        "objective_id": "FUNC_04",
+        "difficulty": 1,
+        "exercise_type": "mcq",
+        "question": "What happens when this code runs?",
+        "code_snippet": "def example():\n    x = 10\n\nexample()\nprint(x)",
+        "options": [
+            "It prints 10",
+            "It raises a NameError",
+            "It prints None"
+        ],
+        "expected_answer": "It raises a NameError",
+        "explanation": "A local variable cannot be accessed directly outside its function.",
+        "misconceptions": {
+            "It prints 10": "local_access"
+        }
+    },
+    {
+        "exercise_id": "DIAG_16",
+        "objective_id": "FUNC_04",
+        "difficulty": 2,
+        "exercise_type": "mcq",
+        "question": "What does this code print?",
+        "code_snippet": "x = 5\n\ndef example():\n    x = 10\n\nexample()\nprint(x)",
+        "options": [
+            "10",
+            "5",
+            "None"
+        ],
+        "expected_answer": "5",
+        "explanation": "The local assignment does not modify the global variable.",
+        "misconceptions": {
+            "10": "global_modification"
+        }
+    }
+]
