@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from src.models.learner import LearnerProfile
 from src.llm.ollama_client import generate_structured_response
 from src.tools.data_loader import get_objective_by_id
+from src.generators.history import priority_focuses, priority_reason
 
 
 class ExercisePlan(BaseModel):
@@ -29,8 +30,7 @@ def generate_plan(profile: LearnerProfile) -> tuple[ExercisePlan, dict]:
     record = profile.mastery.get(objective_id)
     mistakes = record.planning_misconceptions if record else {}
     attempts = record.attempts if record else 0
-    highest = max(mistakes.get(focus, 0) for focus in focuses)
-    priorities = [focus for focus in focuses if mistakes.get(focus, 0) == highest]
+    priorities = priority_focuses(profile, focuses)
     default_plan = ExercisePlan(
         focus=priorities[attempts % len(priorities)], variant=attempts % 21
     )
@@ -41,7 +41,7 @@ def generate_plan(profile: LearnerProfile) -> tuple[ExercisePlan, dict]:
             "llm_called": False,
             "fallback_used": False,
             "priority_focuses": priorities,
-            "reason": "A dominant misconception was identified.",
+            "reason": priority_reason(profile, default_plan.focus),
         }
 
     mastery = record.score if record else None

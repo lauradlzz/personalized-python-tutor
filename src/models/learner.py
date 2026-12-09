@@ -14,6 +14,14 @@ class PracticeLevelRecord(BaseModel):
     validated: bool = False
 
 
+class ExerciseHistoryEntry(BaseModel):
+    exercise_id: str
+    difficulty: int = Field(ge=1, le=3)
+    focus: str | None = None
+    question: str
+    code_snippet: str = ""
+
+
 class MasteryRecord(BaseModel):
     score: float | None = Field(default=None, ge=0, le=1)
     # Lifetime counters retained for compatibility with the generators.
@@ -37,6 +45,8 @@ class MasteryRecord(BaseModel):
     diagnostic_attempts: int = Field(default=0, ge=0)
     diagnostic_correct_answers: int = Field(default=0, ge=0)
     practice_by_level: dict[int, PracticeLevelRecord] = Field(default_factory=dict)
+    # All delivered practice exercises, including those awaiting an answer.
+    exercise_history: list[ExerciseHistoryEntry] = Field(default_factory=list)
 
 
 class LearnerProfile(BaseModel):

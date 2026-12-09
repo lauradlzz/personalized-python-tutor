@@ -9,6 +9,7 @@ from src.models.exercise import Exercise
 from src.models.learner import LearnerProfile
 from src.guardrails.exercise_quality import exercise_quality_issue
 from src.generators.planner import ExercisePlan, generate_plan
+from src.generators.history import seen_programs, normalize_code
 
 
 FUNCTION_FOCUSES = {
@@ -164,6 +165,7 @@ def build_function_exercise(
     record = profile.mastery.get(objective)
     attempts = record.attempts if record else 0
 
+    forbidden_programs = seen_programs(profile)
     for offset in range(40):
         n = 3 + (plan.variant + attempts + offset) % 40
         example = make_function_example(plan.focus, n, difficulty)
@@ -197,6 +199,8 @@ def build_function_exercise(
             exercise_type=kind, question=question, code_snippet=example.code,
             options=options, expected_answer=expected, explanation=explanation,
             misconceptions=misconceptions)
+        if normalize_code(example.code) in forbidden_programs:
+            continue
         if example.code.strip() == previous_code.strip():
             continue
         issue = exercise_quality_issue(exercise, lesson_text=lesson_text,

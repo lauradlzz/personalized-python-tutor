@@ -6,6 +6,7 @@ from src.agent.state import AgentState
 from src.skills.diagnostic import run_diagnostic
 from src.skills.adaptation import adapt_learning
 from src.skills.misconceptions import get_assessed_focus
+from src.generators.history import record_delivery, get_history
 from src.guardrails.recovery import (
     safe_generate_explanation, safe_generate_exercise, safe_assess_answer,
 )
@@ -63,12 +64,14 @@ def practise_node(state: AgentState) -> dict:
         print(f" - Source: {recovery.get('source')}")
         profile.current_difficulty = exercise.difficulty
         profile.updated_at = datetime.now(timezone.utc)
+    record_delivery(profile, exercise, recovery.get("focus"))
+    profile.updated_at = datetime.now(timezone.utc)
     return {"profile": profile, "exercise": exercise, "student_answer": None,
             "assessment": None, "status": "awaiting_answer",
             "trace": add_trace(state, "practise", start, {
                 "exercise_id": exercise.exercise_id, "objective": exercise.objective_id,
                 "difficulty": exercise.difficulty, "type": exercise.exercise_type,
-                "recovery": recovery})}
+                "recovery": recovery, "history_size": len(get_history(profile))})}
 
 
 def assess_node(state: AgentState) -> dict:

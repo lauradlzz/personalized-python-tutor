@@ -76,6 +76,7 @@ def safe_generate_explanation(profile: LearnerProfile) -> tuple[ExplanationResul
             "fallback_used": True,
             "issues": ["Explanation generation failed."],
             "error_type": type(error).__name__,
+            "reason": str(error),
             "attempted_model": LLM_MODEL,
             "recovery_time": round(time.perf_counter() - start, 4),
         }

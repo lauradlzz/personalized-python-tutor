@@ -11,6 +11,8 @@ from src.models.exercise import Exercise
 from src.llm.ollama_client import generate_structured_response
 from src.guardrails.exercise_quality import extract_range_signatures, exercise_quality_issue
 
+from src.generators.history import priority_focuses, priority_reason, seen_ranges
+
 RANGE_FOCUS_IDS = ("range_upper_bound", "range_start", "range_step")
 
 
@@ -39,10 +41,7 @@ Return only the structured plan.
 
 
 def get_priority_focuses(profile: LearnerProfile) -> list[str]:
-    record = profile.mastery.get("LOOPS_01")
-    misconceptions = record.planning_misconceptions if record else {}
-    highest_count = max(misconceptions.get(focus, 0) for focus in RANGE_FOCUS_IDS)
-    return [focus for focus in RANGE_FOCUS_IDS if misconceptions.get(focus, 0) == highest_count]
+    return priority_focuses(profile, RANGE_FOCUS_IDS)
 
 
 def build_default_plan(profile: LearnerProfile) -> RangePlan:
@@ -60,7 +59,7 @@ def generate_range_plan(profile: LearnerProfile) -> tuple[RangePlan, dict]:
     if len(priorities) == 1:
         return build_default_plan(profile), {
             "planner": "deterministic_policy", "fallback_used": False,
-            "llm_called": False, "reason": "A dominant misconception was identified.",
+            "llm_called": False, "reason": priority_reason(profile, priorities[0]),
             "priority_focuses": priorities,
         }
     prompt = RANGE_PLANNING_PROMPT.format(level=profile.level, mastery=mastery,
@@ -88,6 +87,7 @@ def build_range_exercise(profile: LearnerProfile, plan: RangePlan,
     record = profile.mastery.get("LOOPS_01")
     attempts = record.attempts if record else 0
     forbidden = extract_range_signatures(lesson_text + "\n" + previous_question + "\n" + previous_code)
+    forbidden.update(seen_ranges(profile))
     for offset in range(100):
         variant = plan.variant + attempts + offset
         if plan.focus == "range_start":
