@@ -13,6 +13,14 @@ def emphasize_python(text: str) -> str:
                    for i, part in enumerate(parts))
 
 
+def emphasize_objective_title(title: str) -> str:
+    """Emphasize the concept, keeping the instructional verb unaccented."""
+    match = re.match(r"^(Understand|Use|Define and call) (.+)$", title)
+    if match:
+        return f"{match.group(1)} **{match.group(2)}**"
+    return f"**{title}**"
+
+
 def score_color(score: float) -> str:
     if score >= .8:
         return '#25834D'
@@ -33,15 +41,20 @@ def progress_bar(label: str, score: float | None, color: str | None = None) -> s
             f'<div class="pt-fill" style="width:{score*100:.3f}%;background:{color}"></div></div></div>')
 
 
-def answer_card(label: str, value: str, correct: bool) -> str:
-    status = 'correct' if correct else 'incorrect'
+def answer_card(label: str, value: str, correct: bool, *, partial: bool = False) -> str:
+    status = 'correct' if correct else ('partial' if partial else 'incorrect')
     return f'<div class="pt-answer {status}"><strong>{escape(label)}</strong><pre>{escape(str(value))}</pre></div>'
 
 
 def screen_identity(route: str, page: str = '', state: dict | None = None) -> tuple:
-    """Feedback is the same screen as its exercise; a new exercise is a new screen."""
+    """Reset only when navigating or the displayed lesson changes."""
     if route != 'learning' or page != 'Learning' or state is None:
         return route, page
     exercise = state.get('exercise')
-    objective = exercise.objective_id if exercise is not None else state['profile'].current_objective
-    return route, page, objective, exercise.exercise_id if exercise is not None else None
+    assessment = state.get('assessment')
+    showing_feedback = (exercise is not None and assessment is not None
+                        and getattr(assessment, 'exercise_id', None) == exercise.exercise_id)
+    objective = exercise.objective_id if showing_feedback else state['profile'].current_objective
+    lesson = state.get('explanation')
+    lesson_text = (lesson.explanation if lesson is not None and lesson.objective_id == objective else None)
+    return route, page, objective, lesson_text

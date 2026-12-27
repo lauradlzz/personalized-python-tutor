@@ -9,7 +9,8 @@ from src.models.exercise import Exercise
 from src.models.learner import LearnerProfile
 from src.guardrails.exercise_quality import exercise_quality_issue
 from src.generators.planner import ExercisePlan, generate_plan
-from src.generators.history import seen_programs, normalize_code
+from src.generators.history import seen_programs, normalize_code, get_history
+from src.generators.loop_families import (choose_loop_family, infer_loop_family, build_diverse_loop_exercise)
 
 
 LOOP_FOCUSES = {
@@ -120,6 +121,7 @@ def make_example(focus: str, n: int, difficulty: int) -> Example:
 def build_loop_exercise(
     profile: LearnerProfile, plan: ExercisePlan, lesson_text: str = "",
     previous_question: str = "", previous_code: str = "",
+    *, family_override: str | None = None,
 ) -> Exercise:
     """Build a fresh exercise without asking the LLM to compute its answer."""
     objective = profile.current_objective
@@ -130,6 +132,10 @@ def build_loop_exercise(
     attempts = record.attempts if record else 0
 
     forbidden_programs = seen_programs(profile)
+    family = family_override or choose_loop_family(profile)
+    claim_true = sum(entry.difficulty == difficulty and
+        infer_loop_family(entry.question, entry.difficulty) == "claim_check"
+        for entry in get_history(profile)) % 2 == 0
     for offset in range(40):
         n = 3 + (plan.variant + attempts + offset) % 40
         example = make_example(plan.focus, n, difficulty)
@@ -164,10 +170,15 @@ def build_loop_exercise(
             expected_answer=expected, explanation=explanation,
             misconceptions=misconceptions,
         )
-        # Reject the previous program even if the question wording has changed.
-        if normalize_code(example.code) in forbidden_programs:
+        if family not in ("output_prediction", "code_reasoning"):
+            exercise = build_diverse_loop_exercise(objective=objective, difficulty=difficulty,
+                focus=plan.focus, family=family, example=example, n=n, attempts=attempts,
+                claim_true=claim_true)
+        # Reject the actual displayed program, including transformed templates.
+        code = exercise.code_snippet or ""
+        if normalize_code(code) in forbidden_programs:
             continue
-        if example.code.strip() == previous_code.strip():
+        if code.strip() == previous_code.strip():
             continue
         issue = exercise_quality_issue(exercise, lesson_text=lesson_text,
             previous_question=previous_question, previous_code=previous_code)
@@ -189,6 +200,7 @@ def generate_hybrid_loop_exercise(
         "generation_method": "hybrid",
         "focus": plan.focus,
         "variant": plan.variant,
+        "exercise_family": infer_loop_family(exercise.question, exercise.difficulty),
         "answer_computed_by": "python",
         "quality_check": "passed",
     }

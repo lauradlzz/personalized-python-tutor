@@ -226,13 +226,11 @@ __marimo__/
 
 # Local databases
 *.db
-*.db-journal
-*.db-wal
-*.db-shm
+*.db-*
 *.sqlite
+*.sqlite-*
 *.sqlite3
-*.sqlite3-wal
-*.sqlite3-shm
+*.sqlite3-*
 
 # Local vector database (ChromaDB)
 chroma_db/
@@ -241,11 +239,43 @@ chroma_db/
 logs/
 traces/
 
-# Local LLM models
+# Local LLM models and caches
 *.gguf
+.ollama/
+model_cache/
 
-# VS Code local configuration
-.vscode/
-
-# Keep example configuration
+# Local configuration and credentials
+.env
+.env.*
 !.env.example
+*.pem
+*.key
+ngrok-policy.yml
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.bak
+
+# Local archives and interim reports
+*.zip
+LLM_project_report*.docx
+LLM_project_report*.pdf
+
+# Selected synthetic evaluation results
+/evaluation_results/*
+!/evaluation_results/adaptive_comparison_development_20261227T113355538391Z.csv
+!/evaluation_results/adaptive_comparison_development_20261227T113355538391Z.json
+!/evaluation_results/adaptive_comparison_test_20261227T113356648080Z.csv
+!/evaluation_results/adaptive_comparison_test_20261227T113356648080Z.json
+!/evaluation_results/development_console.txt
+!/evaluation_results/test_console.txt
+!/evaluation_results/offline_regression_console.txt
+!/evaluation_results/adaptive_live_20261227T113943926254Z.json
+!/evaluation_results/rubric_validation_qwen3.5_4b_20261210T143741295227Z.json
+!/evaluation_results/rubric_final_validation_qwen3.5_4b_20261210T145357345758Z.json
+!/evaluation_results/rubric_audit_20261210T150419856547Z.json

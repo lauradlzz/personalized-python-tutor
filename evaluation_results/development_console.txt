@@ -1,0 +1,55 @@
+D01  placement expected={'objective': 'FUNC_03', 'level': 1, 'action': 'start'} adaptive=PASS fixed=DIFF
+D02  placement expected={'objective': 'COND_04', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+D03  placement expected={'objective': 'LOOPS_01', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+D04  practice  expected={'objective': 'FUNC_03', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+D05  practice  expected={'objective': 'LOOPS_01', 'level': 3, 'action': 'practice'} adaptive=PASS fixed=PASS
+D06  practice  expected={'objective': 'COND_01', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=PASS
+
+SUMMARY: {
+  "scenarios": 6,
+  "placement": 3,
+  "practice": 3,
+  "remediation_cases": 1,
+  "should_not_advance": 2,
+  "reference_outputs_verified": 3,
+  "shared_grader": {
+    "correct_score": 3,
+    "correct_misconception": 3,
+    "includes_annotated_feedback_rule": 3,
+    "correct_feedback_status": 3,
+    "total": 3
+  },
+  "adaptive_state": {
+    "streak_correct": 3,
+    "streak_total": 3,
+    "active_misconception_correct": 1,
+    "active_misconception_total": 1
+  },
+  "adaptive": {
+    "decision_matches": 6,
+    "decision_total": 6,
+    "decision_rate": 100.0,
+    "placement_matches": 3,
+    "practice_matches": 3,
+    "remediation_triggered": 1,
+    "unnecessary_remediation": 0,
+    "premature_advances": 0,
+    "median_placement_ms": 0.4583,
+    "median_practice_decision_ms": 0.7857
+  },
+  "baseline": {
+    "decision_matches": 4,
+    "decision_total": 6,
+    "decision_rate": 66.67,
+    "placement_matches": 2,
+    "practice_matches": 2,
+    "remediation_triggered": 0,
+    "unnecessary_remediation": 0,
+    "premature_advances": 1,
+    "median_placement_ms": 0.1224,
+    "median_practice_decision_ms": 0.0045
+  }
+}
+Raw report: /workspace/scratch/81c8cbd29dee/work/final_source/evaluation_results/adaptive_comparison_development_20261227T113355538391Z.json
+CSV: /workspace/scratch/81c8cbd29dee/work/final_source/evaluation_results/adaptive_comparison_development_20261227T113355538391Z.csv
+ALL ADAPTIVE AND SHARED GRADER CHECKS PASSED

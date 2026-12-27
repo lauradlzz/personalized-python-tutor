@@ -9,7 +9,9 @@ from src.models.exercise import Exercise
 from src.models.learner import LearnerProfile
 from src.guardrails.exercise_quality import exercise_quality_issue
 from src.generators.planner import ExercisePlan, generate_plan
-from src.generators.history import seen_programs, normalize_code
+from src.generators.history import seen_programs, normalize_code, get_history
+from src.generators.function_families import (choose_function_family, infer_function_family,
+    build_diverse_function_exercise)
 
 
 FUNCTION_FOCUSES = {
@@ -156,6 +158,7 @@ def make_function_example(focus: str, n: int, difficulty: int) -> FunctionExampl
 def build_function_exercise(
     profile: LearnerProfile, plan: ExercisePlan, lesson_text: str = "",
     previous_question: str = "", previous_code: str = "",
+    *, family_override: str | None = None,
 ) -> Exercise:
     """Build a complete exercise, avoiding exact lesson and previous code."""
     objective = profile.current_objective
@@ -166,6 +169,10 @@ def build_function_exercise(
     attempts = record.attempts if record else 0
 
     forbidden_programs = seen_programs(profile)
+    family = family_override or choose_function_family(profile)
+    claim_true = sum(entry.difficulty == difficulty and
+        infer_function_family(entry.question, entry.difficulty) == "claim_check"
+        for entry in get_history(profile)) % 2 == 0
     for offset in range(40):
         n = 3 + (plan.variant + attempts + offset) % 40
         example = make_function_example(plan.focus, n, difficulty)
@@ -199,9 +206,14 @@ def build_function_exercise(
             exercise_type=kind, question=question, code_snippet=example.code,
             options=options, expected_answer=expected, explanation=explanation,
             misconceptions=misconceptions)
-        if normalize_code(example.code) in forbidden_programs:
+        if family not in ("output_prediction", "code_reasoning"):
+            exercise = build_diverse_function_exercise(objective=objective, difficulty=difficulty,
+                focus=plan.focus, family=family, example=example, n=n, attempts=attempts,
+                claim_true=claim_true)
+        code = exercise.code_snippet or ""
+        if normalize_code(code) in forbidden_programs:
             continue
-        if example.code.strip() == previous_code.strip():
+        if code.strip() == previous_code.strip():
             continue
         issue = exercise_quality_issue(exercise, lesson_text=lesson_text,
             previous_question=previous_question, previous_code=previous_code)
@@ -223,6 +235,7 @@ def generate_hybrid_function_exercise(
         "generation_method": "hybrid",
         "focus": plan.focus,
         "variant": plan.variant,
+        "exercise_family": infer_function_family(exercise.question, exercise.difficulty),
         "answer_computed_by": "python",
         "quality_check": "passed",
     }

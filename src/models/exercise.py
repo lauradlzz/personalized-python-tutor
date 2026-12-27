@@ -22,6 +22,9 @@ class Exercise(BaseModel):
         "open_question"
     ]
 
+    # Supplemental closed check at the current stage, not a new level credit.
+    confirmation: bool = False
+
     question: str = Field(min_length=1)
 
     code_snippet: str | None = None
@@ -38,6 +41,8 @@ class Exercise(BaseModel):
 
     @model_validator(mode="after")
     def validate_exercise(self):
+        if self.confirmation and self.exercise_type not in ("mcq", "true_false", "code_output"):
+            raise ValueError("A confirmation must be a closed exercise.")
         if self.exercise_type == "mcq":
             if len(self.options) < 2:
                 raise ValueError(

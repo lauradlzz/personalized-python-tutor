@@ -12,7 +12,7 @@ from src.models.exercise import Exercise
 from src.models.explanation import ExplanationResult
 from src.models.assessment import AssessmentResult
 from src.skills.explanation import generate_explanation
-from src.skills.assessment import assess_answer
+from src.skills.rubric_assessment import assess_answer, assess_practice_answer
 # Kept temporarily for compatibility with older regression tests that patch
 # recovery.generate_exercise. The normal learning flow never calls it.
 from src.skills.exercise import generate_exercise
@@ -137,6 +137,7 @@ def safe_assess_answer(
     profile: LearnerProfile,
     exercise: Exercise,
     student_answer: str,
+    *, audited: bool = False,
 ) -> AssessmentResult:
     """Assess without inventing a grade when the LLM is unavailable."""
     if not student_answer.strip():
@@ -144,7 +145,8 @@ def safe_assess_answer(
     if exercise.exercise_type != "open_question":
         return assess_answer(profile, exercise, student_answer)
     try:
-        return assess_answer(profile, exercise, student_answer)
+        grader = assess_practice_answer if audited else assess_answer
+        return grader(profile, exercise, student_answer)
     except RECOVERABLE_ERRORS as error:
         raise AssessmentUnavailableError(
             "The answer could not be assessed. Please try again. "

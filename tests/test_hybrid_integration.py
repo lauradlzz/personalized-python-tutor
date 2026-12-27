@@ -1,4 +1,4 @@
-"""Integration regression tests for all eight hybrid generators; no real LLM calls."""
+"""Integration regression tests for all registered hybrid generators; no real LLM calls."""
 
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -18,7 +18,7 @@ RANGE_PLANNER = "src.skills.range_generator.generate_structured_response"
 COMMON_PLANNER = "src.generators.planner.generate_structured_response"
 LEGACY_GENERATOR = "src.guardrails.recovery.generate_exercise"
 EXPLANATION_GENERATOR = "src.guardrails.recovery.generate_explanation"
-TYPES = {1: "mcq", 2: "code_output", 3: "open_question"}
+TYPES = {1: "mcq", 2: "code_output", 3: "code_output"}
 
 
 def make_student(objective, difficulty, mistakes):
@@ -48,9 +48,9 @@ def check_exercise(exercise, metadata, objective, difficulty):
 
 def main():
     objectives = load_learning_objectives()
-    assert len(objectives) == 8
+    assert len(objectives) == len(GENERATORS)
     assert set(GENERATORS) == {objective.id for objective in objectives}
-    print("\nTEST 1 - REGISTRY COVERAGE\nPassed: 8/8")
+    print(f"\nTEST 1 - REGISTRY COVERAGE\nPassed: {len(objectives)}/{len(objectives)}")
 
     print("\nTEST 2 - ROUTING AND PRIORITIES")
     count = 0
@@ -71,8 +71,8 @@ def main():
         range_llm.assert_not_called()
         common_llm.assert_not_called()
         legacy.assert_not_called()
-    assert count == 69
-    print(f"Passed: {count}/69")
+    assert count == 3*sum(len(o.common_mistakes) for o in objectives)
+    print(f"Passed: {count}/{count}")
 
     print("\nTEST 3 - FRESH EXERCISES AND DETERMINISTIC ASSESSMENT")
     for objective in objectives:
@@ -92,7 +92,7 @@ def main():
         assert result.score == 1.0
         assert result.evaluation_method == "deterministic"
         print(f"{objective.id}: PASS")
-    print("Passed: 8/8")
+    print(f"Passed: {len(objectives)}/{len(objectives)}")
 
     print("\nTEST 4 - VALID LLM PLAN (MOCKED)")
     for objective in objectives:
@@ -107,7 +107,7 @@ def main():
         assert metadata["planner"] == "llm"
         assert metadata["focus"] == focuses[1]
         assert not metadata["fallback_used"]
-    print("Passed: 8/8")
+    print(f"Passed: {len(objectives)}/{len(objectives)}")
 
     print("\nTEST 5 - OFFLINE PLANNING (MOCKED)")
     with (patch(RANGE_PLANNER, side_effect=ConnectionError("Offline")),
@@ -122,7 +122,7 @@ def main():
             assert metadata["planner"] == "deterministic_fallback"
             assert metadata["focus"] in focuses
         legacy.assert_not_called()
-    print("Passed: 8/8")
+    print(f"Passed: {len(objectives)}/{len(objectives)}")
 
     print("\nTEST 6 - LANGGRAPH AND SQLITE PERSISTENCE")
     # Deliberately seed one profile per objective to exercise every route.
@@ -157,7 +157,7 @@ def main():
             range_llm.assert_not_called()
             common_llm.assert_not_called()
             legacy.assert_not_called()
-    print("Passed: 8/8")
+    print(f"Passed: {len(objectives)}/{len(objectives)}")
     print("\nAll 6 hybrid integration test groups passed!")
 
 

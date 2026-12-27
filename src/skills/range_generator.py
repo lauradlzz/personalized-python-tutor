@@ -11,7 +11,8 @@ from src.models.exercise import Exercise
 from src.llm.ollama_client import generate_structured_response
 from src.guardrails.exercise_quality import extract_range_signatures, exercise_quality_issue
 
-from src.generators.history import priority_focuses, priority_reason, seen_ranges
+from src.generators.history import priority_focuses, priority_reason, seen_ranges, get_history
+from src.generators.range_families import (choose_range_family, build_diverse_range_exercise, infer_range_family)
 
 RANGE_FOCUS_IDS = ("range_upper_bound", "range_start", "range_step")
 
@@ -82,7 +83,7 @@ def generate_range_plan(profile: LearnerProfile) -> tuple[RangePlan, dict]:
 
 def build_range_exercise(profile: LearnerProfile, plan: RangePlan,
                          lesson_text: str = "", previous_question: str = "",
-                         previous_code: str = "") -> Exercise:
+                         previous_code: str = "", *, family_override: str | None = None) -> Exercise:
     difficulty = profile.current_difficulty
     record = profile.mastery.get("LOOPS_01")
     attempts = record.attempts if record else 0
@@ -111,6 +112,14 @@ def build_range_exercise(profile: LearnerProfile, plan: RangePlan,
     expected_answer = str(values)
     explanation = (f"The sequence starts at {start}, uses a step of {step}, "
                    f"and excludes the stop value {stop}. The resulting values are {values}.")
+    family = family_override or choose_range_family(profile)
+    if family not in ("output_prediction", "code_reasoning"):
+        return build_diverse_range_exercise(family=family, focus=plan.focus, difficulty=difficulty,
+            attempts=attempts, expression=expression, start=start, stop=stop, step=step,
+            values=values, explanation=explanation,
+            claim_true=sum(entry.difficulty == difficulty and
+                infer_range_family(entry.question, entry.difficulty) == "claim_check"
+                for entry in get_history(profile)) % 2 == 0)
     wrong_upper_bound = str(values + [stop])
     wrong_start = str(list(range(start + step, stop, step)))
     alternative_step = 2 if step == 1 else -1 if step < 0 else 1
@@ -154,4 +163,5 @@ def generate_hybrid_range_exercise(profile: LearnerProfile, lesson_text: str = "
     if issue is not None:
         raise ValueError(issue)
     return exercise, {**metadata, "generation_method": "hybrid", "focus": plan.focus,
-                      "variant": plan.variant, "answer_computed_by": "python", "quality_check": "passed"}
+                      "variant": plan.variant, "exercise_family": infer_range_family(exercise.question, exercise.difficulty),
+                      "answer_computed_by": "python", "quality_check": "passed"}

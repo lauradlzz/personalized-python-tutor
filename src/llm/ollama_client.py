@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from config.settings import (
     LLM_MODEL,
+    LLM_ASSESSMENT_MODEL,
     LLM_BASE_URL,
     LLM_TEMPERATURE,
     LLM_MAX_TOKENS,
@@ -15,14 +16,14 @@ from config.settings import (
 )
 
 
-@lru_cache(maxsize=1)
-def get_llm() -> ChatOllama:
+@lru_cache(maxsize=2)
+def get_llm(model: str | None = None) -> ChatOllama:
     """
     Initialize and return a reusable local LLM client.
     """
 
     return ChatOllama(
-        model=LLM_MODEL,
+        model=model or LLM_MODEL,
         base_url=LLM_BASE_URL,
         temperature=LLM_TEMPERATURE,
         num_predict=LLM_MAX_TOKENS,
@@ -44,11 +45,12 @@ def generate_response(prompt: str) -> str:
 
 def generate_structured_response(
     prompt: str,
-    schema: type[BaseModel]
+    schema: type[BaseModel],
+    *, model: str | None = None
 ) -> BaseModel:
     """Generate a response following a Pydantic schema."""
 
-    llm = get_llm()
+    llm = get_llm(model) if model is not None else get_llm()
 
     structured_llm = llm.with_structured_output(
         schema,
@@ -63,3 +65,7 @@ def generate_structured_response(
         )
 
     return response
+
+def generate_assessment_structured_response(prompt: str, schema: type[BaseModel]) -> BaseModel:
+    """Use the configured grading model, without mutating shared environment state."""
+    return generate_structured_response(prompt, schema, model=LLM_ASSESSMENT_MODEL)

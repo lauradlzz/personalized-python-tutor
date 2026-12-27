@@ -1,0 +1,7 @@
+id,kind,adaptive_match,baseline_match,expected_action,expected_objective,expected_level,adaptive_action,adaptive_objective,adaptive_level,baseline_action,baseline_objective,baseline_level,grading_match,misconception_match,feedback_rule_included,feedback_status_matches,streak_match,active_match,adaptive_ms,baseline_ms
+D01,placement,True,False,start,FUNC_03,1,start,FUNC_03,1,start,LOOPS_01,1,,,,,,,0.4583,0.3023
+D02,placement,True,True,start,COND_04,1,start,COND_04,1,start,COND_04,1,,,,,,,0.2116,0.1224
+D03,placement,True,True,start,LOOPS_01,1,start,LOOPS_01,1,start,LOOPS_01,1,,,,,,,0.7266,0.0866
+D04,practice,True,False,remediation,FUNC_03,2,remediation,FUNC_03,2,practice,FUNC_03,3,True,True,True,True,True,True,2.9951,0.0045
+D05,practice,True,True,practice,LOOPS_01,3,practice,LOOPS_01,3,practice,LOOPS_01,3,True,True,True,True,True,,0.7857,0.0055
+D06,practice,True,True,practice,COND_01,2,practice,COND_01,2,practice,COND_01,2,True,True,True,True,True,,0.5413,0.0031

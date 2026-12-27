@@ -1,0 +1,211 @@
+=== test_adaptation ===
+TEST 1 - SEPARATE DIAGNOSTIC AND PRACTICE: PASS
+TEST 2 - FIRST CORRECT ANSWER DOES NOT ADVANCE: PASS
+TEST 3 - THREE ANSWERS REQUIRED AT LEVEL ONE: PASS
+TEST 4 - INDEPENDENT LEVEL TWO STREAK: PASS
+TEST 5 - FINAL LEVEL AND CURRICULUM COMPLETION: PASS
+TEST 6 - WRONG/PARTIAL ANSWERS RESET ONLY ACTIVE STREAK: PASS
+TEST 7 - FINAL MASTERY THRESHOLD: PASS
+TEST 8 - REMEDIATION: PASS
+TEST 9 - DIAGNOSTIC EXEMPTION AND PREREQUISITES: PASS
+TEST 10 - LEGACY COMPATIBILITY AND SERIALIZATION: PASS
+
+Passed: 10/10
+Execution time: 0.0193 s
+All adaptation tests passed!
+=== test_diagnostic_data ===
+--- Diagnostic questions ---
+Total questions: 24
+DIAG_01 | LOOPS_01 | Difficulty: 1
+DIAG_02 | LOOPS_01 | Difficulty: 2
+DIAG_03 | LOOPS_02 | Difficulty: 1
+DIAG_04 | LOOPS_02 | Difficulty: 2
+DIAG_05 | LOOPS_03 | Difficulty: 1
+DIAG_06 | LOOPS_03 | Difficulty: 2
+DIAG_07 | LOOPS_04 | Difficulty: 1
+DIAG_08 | LOOPS_04 | Difficulty: 2
+DIAG_09 | FUNC_01 | Difficulty: 1
+DIAG_10 | FUNC_01 | Difficulty: 2
+DIAG_11 | FUNC_02 | Difficulty: 1
+DIAG_12 | FUNC_02 | Difficulty: 2
+DIAG_13 | FUNC_03 | Difficulty: 1
+DIAG_14 | FUNC_03 | Difficulty: 2
+DIAG_15 | FUNC_04 | Difficulty: 1
+DIAG_16 | FUNC_04 | Difficulty: 2
+DIAG_COND_01 | COND_01 | Difficulty: 1
+DIAG_COND_02 | COND_01 | Difficulty: 1
+DIAG_COND_03 | COND_02 | Difficulty: 1
+DIAG_COND_04 | COND_02 | Difficulty: 1
+DIAG_COND_05 | COND_03 | Difficulty: 1
+DIAG_COND_06 | COND_03 | Difficulty: 1
+DIAG_COND_07 | COND_04 | Difficulty: 1
+DIAG_COND_08 | COND_04 | Difficulty: 1
+
+--- Questions per objective ---
+LOOPS_01: 2 questions
+LOOPS_02: 2 questions
+LOOPS_03: 2 questions
+LOOPS_04: 2 questions
+FUNC_01: 2 questions
+FUNC_02: 2 questions
+FUNC_03: 2 questions
+FUNC_04: 2 questions
+COND_01: 2 questions
+COND_02: 2 questions
+COND_03: 2 questions
+COND_04: 2 questions
+
+--- Example question ---
+{
+    "exercise_id": "DIAG_01",
+    "objective_id": "LOOPS_01",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "What values does range(4) generate?",
+    "code_snippet": null,
+    "options": [
+        "0, 1, 2, 3",
+        "1, 2, 3, 4",
+        "0, 1, 2, 3, 4"
+    ],
+    "expected_answer": "0, 1, 2, 3",
+    "explanation": "range(4) starts at 0 and excludes 4.",
+    "misconceptions": {
+        "1, 2, 3, 4": "range_start",
+        "0, 1, 2, 3, 4": "range_upper_bound"
+    }
+}
+
+All diagnostic data tests passed!
+=== test_diagnostic ===
+--- Diagnostic results ---
+DIAG_01: Incorrect
+DIAG_02: Correct
+DIAG_03: Incorrect
+DIAG_04: Incorrect
+DIAG_05: Correct
+DIAG_06: Correct
+DIAG_07: Correct
+DIAG_08: Incorrect
+DIAG_09: Correct
+DIAG_10: Correct
+DIAG_11: Correct
+DIAG_12: Correct
+DIAG_13: Incorrect
+DIAG_14: Correct
+DIAG_15: Correct
+DIAG_16: Correct
+DIAG_COND_01: Correct
+DIAG_COND_02: Correct
+DIAG_COND_03: Correct
+DIAG_COND_04: Correct
+DIAG_COND_05: Correct
+DIAG_COND_06: Correct
+DIAG_COND_07: Correct
+DIAG_COND_08: Correct
+
+--- Mastery scores ---
+LOOPS_01: 50%
+LOOPS_02: 0%
+LOOPS_03: 100%
+LOOPS_04: 50%
+FUNC_01: 100%
+FUNC_02: 100%
+FUNC_03: 50%
+FUNC_04: 100%
+COND_01: 100%
+COND_02: 100%
+COND_03: 100%
+COND_04: 100%
+
+--- Identified misconceptions ---
+LOOPS_01: range_upper_bound (1)
+LOOPS_02: for_iteration (1)
+LOOPS_02: for_accumulator (1)
+LOOPS_04: break_continue_confusion (1)
+FUNC_03: print_return_confusion (1)
+
+--- Learner summary ---
+Name: Student A
+Level: intermediate
+Current objective: LOOPS_01
+Difficulty: 1
+Diagnostic completed: True
+
+All diagnostic tests passed!
+=== test_output_formatting ===
+TEST 1 - REPORTED LEVEL 2 EXAMPLE AND CLEAR FEEDBACK: PASS
+TEST 2 - SCALAR SEQUENCES AND LEVEL 3: PASS
+TEST 3 - LIST STRUCTURE AND OUTPUT BOUNDARIES: PASS
+TEST 4 - SINGLE-LINE AND ARBITRARY TEXT REMAIN STRICT: PASS
+TEST 5 - MISCONCEPTIONS AND UNCHANGED NUMERIC SCORES: PASS
+TEST 6 - MCQ AND TRUE/FALSE REGRESSION: PASS
+Passed: 6/6 test groups; 74 scored answer cases.
+=== test_ui_presentation ===
+TEST 1 - PYTHON EMPHASIS AND CODE PRESERVATION: PASS
+TEST 2 - PROGRESS BARS AND SCORE COLORS: PASS
+TEST 3 - ANSWER CARDS, PARTIAL CREDIT AND HTML ESCAPING: PASS
+TEST 4 - SCROLL RESET SCREEN IDENTITIES: PASS
+Passed: 4/4 test groups
+=== test_ui_auth_flow ===
+TEST 1 - STABLE AUTH FORMS AND PRE-RENDER CALLBACKS: PASS
+TEST 2 - SIGNUP, VALIDATION, CLEAN STATE AND VISIBLE ONBOARDING SIDEBAR: PASS
+TEST 3 - DIAGNOSTIC TO LEARNING AND ALL NAVIGATION BUTTONS: PASS
+TEST 4 - LOGOUT, INVALID LOGIN AND DIRECT RELOGIN TO SAVED PROGRESS: PASS
+TEST 5 - ST.IFRAME AND SCROLL ONLY ON SCREEN CHANGES: PASS
+TEST 6 - ALL 12 OBJECTIVE TITLES AND SCOPED SIDEBAR CSS: PASS
+Passed: 6/6 test groups (mocked UI; real temporary SQLite authentication).
+=== test_ui_navigation ===
+TEST 1 - ANONYMOUS USER: PASS
+TEST 2 - FIRST LOGIN: PASS
+TEST 3 - ONBOARDING COMPLETED: PASS
+TEST 4 - DIAGNOSTIC COMPLETED: PASS
+TEST 5 - RESUME SAVED LEARNING STATUS: PASS
+TEST 6 - MISSING OR MISMATCHED LEARNER: PASS
+
+Passed: 6/6 test groups
+=== test_models ===
+--- Learning objective ---
+{
+    "id": "LOOPS_01",
+    "chapter": "loops",
+    "title": "Understand range()",
+    "description": "Understand start, stop and step.",
+    "prerequisites": [],
+    "common_mistakes": {
+        "range_upper_bound": "Including the upper bound"
+    }
+}
+
+--- Learner profile ---
+{
+    "student_id": "b8aa5b1c-3134-437f-a6b4-7c19a22b4529",
+    "name": "Student A",
+    "level": "beginner",
+    "mastery": {
+        "LOOPS_01": {
+            "score": 0.3,
+            "attempts": 5,
+            "correct_answers": 2,
+            "consecutive_correct": 0,
+            "misconceptions": {
+                "range_upper_bound": 3
+            },
+            "active_misconceptions": null,
+            "focus_recovery_streaks": {},
+            "progression_version": 1,
+            "diagnostic_score": null,
+            "diagnostic_attempts": 0,
+            "diagnostic_correct_answers": 0,
+            "practice_by_level": {},
+            "exercise_history": []
+        }
+    },
+    "current_objective": "LOOPS_01",
+    "current_difficulty": 1,
+    "diagnostic_completed": false,
+    "pending_confirmation_focus": null,
+    "created_at": "2026-12-27T11:33:58.686992Z",
+    "updated_at": "2026-12-27T11:33:58.686997Z"
+}

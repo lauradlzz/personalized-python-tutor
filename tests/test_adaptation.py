@@ -50,7 +50,7 @@ def main():
     assert not record.practice_by_level
     assert profile.current_objective == OBJECTIVE
     assert profile.current_difficulty == 1
-    assert sum(is_objective_mastered(profile, item.id) for item in load_learning_objectives()) == 7
+    assert sum(is_objective_mastered(profile, item.id) for item in load_learning_objectives()) == len(load_learning_objectives())-1
     print("TEST 1 - SEPARATE DIAGNOSTIC AND PRACTICE: PASS")
 
     before = profile.model_dump()

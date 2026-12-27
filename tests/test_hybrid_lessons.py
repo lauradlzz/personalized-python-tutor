@@ -39,8 +39,8 @@ def main():
                 exec(compile(card.code, "<trusted lesson example>", "exec"), {})
             assert output.getvalue().rstrip("\n") == card.output
             count += 1
-    assert count == 23
-    print("TEST 1 - CATALOG COVERAGE AND REAL EXAMPLE OUTPUTS: 23/23 PASS")
+    assert count == sum(len(o.common_mistakes) for o in objectives)
+    print(f"TEST 1 - CATALOG COVERAGE AND REAL EXAMPLE OUTPUTS: {count}/{count} PASS")
 
     count = 0
     for objective in objectives:
@@ -56,8 +56,8 @@ def main():
                          "mistake_first": "Focus on your current difficulty"}[approach]
                 assert text.split("### ", 1)[1].startswith(first)
                 count += 1
-    assert count == 69
-    print("TEST 2 - FOCUS AND PRESENTATION APPROACHES: 69/69 PASS")
+    assert count == 3*sum(len(o.common_mistakes) for o in objectives)
+    print(f"TEST 2 - FOCUS AND PRESENTATION APPROACHES: {count}/{count} PASS")
 
     p = make_profile("LOOPS_01", "range_start")
     p.mastery["LOOPS_01"].misconceptions["range_upper_bound"] = 9

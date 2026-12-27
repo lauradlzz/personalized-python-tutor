@@ -14,7 +14,7 @@ from src.guardrails.recovery import (
 )
 
 from src.tools.data_loader import (
-    load_diagnostic_questions
+    load_diagnostic_questions, load_learning_objectives
 )
 
 
@@ -200,7 +200,7 @@ with TemporaryDirectory() as temp_dir:
 
     assert summary["correct_exercises"] == 1
 
-    assert summary["total_objectives"] == 8
+    assert summary["total_objectives"] == len(load_learning_objectives())
 
     print(f"Student: {summary['student_name']}")
     print(f"Level: {summary['level']}")
@@ -285,7 +285,7 @@ with TemporaryDirectory() as temp_dir:
     # Simulate an assessment failure
 
     with patch(
-        "src.guardrails.recovery.assess_answer",
+        "src.guardrails.recovery.assess_practice_answer",
         side_effect=ConnectionError(
             "Simulated Ollama failure"
         )

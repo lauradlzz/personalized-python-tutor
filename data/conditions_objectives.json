@@ -1,0 +1,61 @@
+[
+  {
+    "id": "COND_01",
+    "chapter": "conditions",
+    "title": "Comparison operators",
+    "description": "Comparisons evaluate to True or False. == tests equality, != inequality, and <, <=, >, >= compare values.",
+    "prerequisites": [
+      "LOOPS_01",
+      "LOOPS_02",
+      "LOOPS_03",
+      "LOOPS_04",
+      "FUNC_01",
+      "FUNC_02",
+      "FUNC_03",
+      "FUNC_04"
+    ],
+    "common_mistakes": {
+      "comparison_equality": "Confuses equality testing (==) with assignment (=) or inequality (!=).",
+      "comparison_boundary": "Confuses strict and inclusive comparison boundaries."
+    }
+  },
+  {
+    "id": "COND_02",
+    "chapter": "conditions",
+    "title": "If and else",
+    "description": "An if statement executes its indented body when the condition is true. An optional else branch runs when the condition is false.",
+    "prerequisites": [
+      "COND_01"
+    ],
+    "common_mistakes": {
+      "if_indentation": "Assumes statements outside the indented conditional block are conditional.",
+      "if_else_exclusive": "Assumes both branches of an if/else can execute."
+    }
+  },
+  {
+    "id": "COND_03",
+    "chapter": "conditions",
+    "title": "Elif and branch ordering",
+    "description": "An if/elif/else chain checks conditions in order and executes only the first matching branch. else is optional.",
+    "prerequisites": [
+      "COND_02"
+    ],
+    "common_mistakes": {
+      "elif_order": "Assumes every true condition in an if/elif chain executes.",
+      "elif_fallback": "Misunderstands when the else fallback executes."
+    }
+  },
+  {
+    "id": "COND_04",
+    "chapter": "conditions",
+    "title": "Boolean operators",
+    "description": "and requires both Boolean operands to be true; or requires at least one; not reverses truth. Parentheses make grouping explicit.",
+    "prerequisites": [
+      "COND_03"
+    ],
+    "common_mistakes": {
+      "boolean_and_or": "Confuses the requirements of and and or.",
+      "boolean_not": "Does not reverse the Boolean condition when using not."
+    }
+  }
+]

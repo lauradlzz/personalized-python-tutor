@@ -55,8 +55,8 @@ def test_core():
                 assert p.mastery[objective.id].attempts == 2
         range_llm.assert_not_called()
         common_llm.assert_not_called()
-    assert count == 120
-    print(f"TEST 1 - FULL HISTORY ACROSS EIGHT OBJECTIVES: {count}/120 PASS")
+    assert count == 15*len(objectives)
+    print(f"TEST 1 - FULL HISTORY ACROSS OBJECTIVES: {count}/{count} PASS")
 
     # The same range parameters may not be reused merely by changing format.
     p = student("LOOPS_01", "range_start", 1)
@@ -104,7 +104,7 @@ def test_core():
         p.current_difficulty = 1
         p.mastery[objective.id].active_misconceptions = {focuses[0]: 1}
         assert priority_focuses(p, focuses) == [focuses[0]]
-    print("TEST 4 - DIVERSITY AND ACTIVE MISCONCEPTION PRIORITY: 8/8 PASS")
+    print(f"TEST 4 - DIVERSITY AND ACTIVE MISCONCEPTION PRIORITY: {len(objectives)}/{len(objectives)} PASS")
 
     p = student("LOOPS_01", "range_start")
     # The current range_start template has 18 distinct signatures.

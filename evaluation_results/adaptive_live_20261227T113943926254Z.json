@@ -1,0 +1,2613 @@
+{
+  "description": "Measure actual Ollama/RAG/LangGraph behavior, separately from policy tests.\n\nRun with an installed local Ollama model and populated Chroma database:\n    python -m evaluation.evaluate_live\nThe 12 objective cases are synthetic intermediate checkpoints. No learner\naccount or production SQLite database is accessed. A controlled offline\nfault is injected separately after the live cases.\n",
+  "model": "qwen3:1.7b",
+  "embedding_model": "nomic-embed-text",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "requested": 12,
+  "cases": [
+    {
+      "id": "P01",
+      "objective": "LOOPS_01",
+      "allowed_focuses": [
+        "range_upper_bound"
+      ],
+      "lesson_focus": "range_upper_bound",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "range_upper_bound",
+      "exercise_focus_correct": true,
+      "exercise_planner": "deterministic_policy",
+      "exercise_planner_llm_called": false,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "[12, 14, 16, 18]",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 9.762,
+      "assess_adapt_seconds": 0.003,
+      "lesson": {
+        "objective_id": "LOOPS_01",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Understand range()\n\n### Focus on your current difficulty\n\nThe stop value is never included, even when the sequence would otherwise reach it.\n\n### Key concept\n\nrange() represents a sequence of integers. In range(start, stop, step), start is included if the sequence is nonempty, stop is excluded, and step is the increment. With one argument, start defaults to 0; step defaults to 1. Step cannot be zero.\n\n### Worked example\n\n```python\nprint(list(range(3, 7)))\n```\n\nOutput:\n\n```text\n[3, 4, 5, 6]\n```\n\nrange(3, 7) produces [3, 4, 5, 6]. The next value would be 7, so iteration stops.\n\n### Other important points\n\n- With one argument, that argument is stop, not start. The default start is zero.\n- The step is the difference between successive values, not the number of values to generate.\n\n### Remember\n\nCheck the starting value, the step and the exclusive stopping boundary. A negative step moves toward smaller values.",
+        "targeted_misconceptions": [
+          "range_upper_bound"
+        ],
+        "sources": [
+          "LOOPS_01.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "LOOPS_01_19",
+          "LOOPS_01_20"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 3.4676504000090063,
+        "generation_time": 6.290501600014977,
+        "created_at": "2026-12-27T11:39:53.734080Z"
+      },
+      "exercise": {
+        "exercise_id": "a9d67d46-a67a-430e-ac78-c9b6eca43803",
+        "objective_id": "LOOPS_01",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code?",
+        "code_snippet": "print(list(range(12, 20, 2)))",
+        "options": [],
+        "expected_answer": "[12, 14, 16, 18]",
+        "explanation": "The sequence starts at 12, uses a step of 2, and excludes the stop value 20. The resulting values are [12, 14, 16, 18].",
+        "misconceptions": {
+          "[12, 14, 16, 18, 20]": "range_upper_bound",
+          "[12, 13, 14, 15, 16, 17, 18, 19]": "range_step"
+        }
+      },
+      "assessment": {
+        "exercise_id": "a9d67d46-a67a-430e-ac78-c9b6eca43803",
+        "objective_id": "LOOPS_01",
+        "student_answer": "[12, 14, 16, 18]",
+        "score": 1.0,
+        "feedback": "Correct! The sequence starts at 12, uses a step of 2, and excludes the stop value 20. The resulting values are [12, 14, 16, 18].",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:39:53.838060Z"
+      },
+      "adaptation": {
+        "objective_id": "LOOPS_01",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "LOOPS_01",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:39:53.839447Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0037,
+          "timestamp": "2026-12-27T11:39:43.973306+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "LOOPS_01",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 9.7593,
+          "timestamp": "2026-12-27T11:39:53.734245+00:00",
+          "details": {
+            "objective": "LOOPS_01",
+            "sources": [
+              "LOOPS_01.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "LOOPS_01_19",
+              "LOOPS_01_20"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 6.290501600014977,
+            "guardrail": {
+              "status": "verified_examples",
+              "checked_examples": 1,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 0.0009,
+          "timestamp": "2026-12-27T11:39:53.735530+00:00",
+          "details": {
+            "exercise_id": "a9d67d46-a67a-430e-ac78-c9b6eca43803",
+            "objective": "LOOPS_01",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "deterministic_policy",
+              "fallback_used": false,
+              "llm_called": false,
+              "reason": "A dominant misconception was identified.",
+              "priority_focuses": [
+                "range_upper_bound"
+              ],
+              "generation_method": "hybrid",
+              "focus": "range_upper_bound",
+              "variant": 5,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_range_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:39:53.838079+00:00",
+          "details": {
+            "exercise_id": "a9d67d46-a67a-430e-ac78-c9b6eca43803",
+            "objective": "LOOPS_01",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0011,
+          "timestamp": "2026-12-27T11:39:53.839465+00:00",
+          "details": {
+            "objective": "LOOPS_01",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "LOOPS_01",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "range_upper_bound",
+            "active_misconceptions": {
+              "range_upper_bound": 2
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "range_upper_bound": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "objective": "LOOPS_02",
+      "allowed_focuses": [
+        "for_accumulator",
+        "for_iteration"
+      ],
+      "lesson_focus": "for_accumulator",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "for_iteration",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "[20, 22, 25, 27]",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 8.6102,
+      "assess_adapt_seconds": 0.0027,
+      "lesson": {
+        "objective_id": "LOOPS_02",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Use for loops\n\n### Focus on your current difficulty\n\nInitialize a running total before the loop, then update it inside the body.\n\n### Key concept\n\nA for loop iterates over the elements of an iterable. The indented body runs once for each element.\n\n### Worked example\n\n```python\ntotal = 0\nfor n in [2, 6, 8]:\n    total += n\nprint(total)\n```\n\nOutput:\n\n```text\n16\n```\n\nThe successive totals are 2, 8 and 16. The total is not reset between iterations.\n\n### Other difficulties to review\n\n- A loop over a list gives its elements, not automatically their indices.\n\n### Other important points\n\n- Only the indented body belongs to the loop. A dedented statement runs after the loop.\n\n### Remember\n\nIdentify the iterable, follow each iteration, and distinguish code inside the loop from code after it.",
+        "targeted_misconceptions": [
+          "for_iteration",
+          "for_accumulator"
+        ],
+        "sources": [
+          "LOOPS_02.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "LOOPS_02_21",
+          "LOOPS_02_23",
+          "LOOPS_02_22"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.080364199995529,
+        "generation_time": 5.014541800017469,
+        "created_at": "2026-12-27T11:40:00.943333Z"
+      },
+      "exercise": {
+        "exercise_id": "9d07521c-74eb-4984-ac14-55b6e1920d2e",
+        "objective_id": "LOOPS_02",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code?",
+        "code_snippet": "result = []\nfor value in [20, 22, 25, 27]:\n    result.append(value)\nprint(result)",
+        "options": [],
+        "expected_answer": "[20, 22, 25, 27]",
+        "explanation": "Output: [20, 22, 25, 27]\n\nA for loop over a list visits its values, not its indices.",
+        "misconceptions": {
+          "[0, 1, 2, 3]": "for_iteration"
+        }
+      },
+      "assessment": {
+        "exercise_id": "9d07521c-74eb-4984-ac14-55b6e1920d2e",
+        "objective_id": "LOOPS_02",
+        "student_answer": "[20, 22, 25, 27]",
+        "score": 1.0,
+        "feedback": "Correct! Output: [20, 22, 25, 27]\n\nA for loop over a list visits its values, not its indices.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:02.575034Z"
+      },
+      "adaptation": {
+        "objective_id": "LOOPS_02",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "LOOPS_02",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:02.576394Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0031,
+          "timestamp": "2026-12-27T11:39:53.846085+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "LOOPS_02",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 7.0959,
+          "timestamp": "2026-12-27T11:40:00.943366+00:00",
+          "details": {
+            "objective": "LOOPS_02",
+            "sources": [
+              "LOOPS_02.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "LOOPS_02_21",
+              "LOOPS_02_23",
+              "LOOPS_02_22"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 5.014541800017469,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.5123,
+          "timestamp": "2026-12-27T11:40:02.456340+00:00",
+          "details": {
+            "exercise_id": "9d07521c-74eb-4984-ac14-55b6e1920d2e",
+            "objective": "LOOPS_02",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "for_iteration",
+                "for_accumulator"
+              ],
+              "generation_method": "hybrid",
+              "focus": "for_iteration",
+              "variant": 12,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_loop_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:02.575058+00:00",
+          "details": {
+            "exercise_id": "9d07521c-74eb-4984-ac14-55b6e1920d2e",
+            "objective": "LOOPS_02",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.001,
+          "timestamp": "2026-12-27T11:40:02.576407+00:00",
+          "details": {
+            "objective": "LOOPS_02",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "LOOPS_02",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "for_iteration",
+            "active_misconceptions": {
+              "for_iteration": 1,
+              "for_accumulator": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "for_iteration": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "objective": "LOOPS_03",
+      "allowed_focuses": [
+        "while_condition",
+        "while_infinite"
+      ],
+      "lesson_focus": "while_infinite",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "while_condition",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "[20, 22, 24]",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 7.7297,
+      "assess_adapt_seconds": 0.0026,
+      "lesson": {
+        "objective_id": "LOOPS_03",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Use while loops\n\n### Focus on your current difficulty\n\nIf a condition stays true indefinitely and nothing exits the loop, the loop does not stop. Update the controlling variable when appropriate.\n\n### Key concept\n\nA while loop checks its condition before each iteration and runs its body only while that condition is true.\n\n### Worked example\n\n```python\ni = 1\nwhile i < 4:\n    print(i)\n    i += 1\n```\n\nOutput:\n\n```text\n1\n2\n3\n```\n\nAfter the third iteration, i is 4. The next condition check is false.\n\n### Other difficulties to review\n\n- The condition is checked before the body, even on the first iteration. The body stops running when it becomes false.\n\n### Other important points\n\n- Set the initial value before evaluating the condition. That value determines whether the first iteration happens.\n\n### Remember\n\nInitialize the loop variable, check the condition and update the variable so the loop can finish when intended.",
+        "targeted_misconceptions": [
+          "while_infinite",
+          "while_condition"
+        ],
+        "sources": [
+          "LOOPS_03.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "LOOPS_03_24",
+          "LOOPS_03_25"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.080947600014042,
+        "generation_time": 4.211977800005116,
+        "created_at": "2026-12-27T11:40:08.880275Z"
+      },
+      "exercise": {
+        "exercise_id": "5aa4b2a9-e521-40fd-b25c-1920d2eb2983",
+        "objective_id": "LOOPS_03",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code?",
+        "code_snippet": "result = []\ni = 20\nwhile i < 26:\n    result.append(i)\n    i += 2\nprint(result)",
+        "options": [],
+        "expected_answer": "[20, 22, 24]",
+        "explanation": "Output: [20, 22, 24]\n\nThe condition i < 26 is checked before each iteration, so 26 is excluded.",
+        "misconceptions": {
+          "[20, 22, 24, 26]": "while_condition",
+          "[20, 22]": "while_condition"
+        }
+      },
+      "assessment": {
+        "exercise_id": "5aa4b2a9-e521-40fd-b25c-1920d2eb2983",
+        "objective_id": "LOOPS_03",
+        "student_answer": "[20, 22, 24]",
+        "score": 1.0,
+        "feedback": "Correct! Output: [20, 22, 24]\n\nThe condition i < 26 is checked before each iteration, so 26 is excluded.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:10.436417Z"
+      },
+      "adaptation": {
+        "objective_id": "LOOPS_03",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "LOOPS_03",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:10.437606Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0037,
+          "timestamp": "2026-12-27T11:40:02.584340+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "LOOPS_03",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 6.2943,
+          "timestamp": "2026-12-27T11:40:08.880302+00:00",
+          "details": {
+            "objective": "LOOPS_03",
+            "sources": [
+              "LOOPS_03.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "LOOPS_03_24",
+              "LOOPS_03_25"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 4.211977800005116,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.4332,
+          "timestamp": "2026-12-27T11:40:10.314030+00:00",
+          "details": {
+            "exercise_id": "5aa4b2a9-e521-40fd-b25c-1920d2eb2983",
+            "objective": "LOOPS_03",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "while_infinite",
+                "while_condition"
+              ],
+              "generation_method": "hybrid",
+              "focus": "while_condition",
+              "variant": 12,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_loop_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:10.436433+00:00",
+          "details": {
+            "exercise_id": "5aa4b2a9-e521-40fd-b25c-1920d2eb2983",
+            "objective": "LOOPS_03",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0009,
+          "timestamp": "2026-12-27T11:40:10.437616+00:00",
+          "details": {
+            "objective": "LOOPS_03",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "LOOPS_03",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "while_condition",
+            "active_misconceptions": {
+              "while_condition": 1,
+              "while_infinite": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "while_condition": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "objective": "LOOPS_04",
+      "allowed_focuses": [
+        "break_continue_confusion"
+      ],
+      "lesson_focus": "break_continue_confusion",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "break_continue_confusion",
+      "exercise_focus_correct": true,
+      "exercise_planner": "deterministic_policy",
+      "exercise_planner_llm_called": false,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "[13]",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 5.6457,
+      "assess_adapt_seconds": 0.0025,
+      "lesson": {
+        "objective_id": "LOOPS_04",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Use break and continue\n\n### Focus on your current difficulty\n\ncontinue skips one iteration; break would terminate the loop instead.\n\n### Key concept\n\nbreak ends the nearest enclosing loop. continue skips the rest of the current iteration and proceeds to the next iteration or condition check.\n\n### Worked example\n\n```python\nfor n in [1, 3, 5]:\n    if n == 3:\n        continue\n    print(n)\n```\n\nOutput:\n\n```text\n1\n5\n```\n\nThe iteration for 3 is skipped, but the iteration for 5 still runs.\n\n### Other important points\n\n- break exits its nearest enclosing loop, not the entire program or all enclosing loops.\n\n### Remember\n\nTrace which statements run before and after break or continue; in nested loops, break exits only its nearest enclosing loop.",
+        "targeted_misconceptions": [
+          "break_continue_confusion"
+        ],
+        "sources": [
+          "LOOPS_04.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "LOOPS_04_26",
+          "LOOPS_04_27"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.1032601000042632,
+        "generation_time": 3.5380581000063103,
+        "created_at": "2026-12-27T11:40:16.088224Z"
+      },
+      "exercise": {
+        "exercise_id": "7e169b53-62b9-4b17-95a6-cc7b63c2c6fe",
+        "objective_id": "LOOPS_04",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code?",
+        "code_snippet": "result = []\nfor value in [13, 15, 18, 20]:\n    if value == 15:\n        break\n    result.append(value)\nprint(result)",
+        "options": [],
+        "expected_answer": "[13]",
+        "explanation": "Output: [13]\n\nAt 15, break exits the loop immediately. No later value is appended.",
+        "misconceptions": {
+          "[13, 18, 20]": "break_continue_confusion"
+        }
+      },
+      "assessment": {
+        "exercise_id": "7e169b53-62b9-4b17-95a6-cc7b63c2c6fe",
+        "objective_id": "LOOPS_04",
+        "student_answer": "[13]",
+        "score": 1.0,
+        "feedback": "Correct! Output: [13]\n\nAt 15, break exits the loop immediately. No later value is appended.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:16.212988Z"
+      },
+      "adaptation": {
+        "objective_id": "LOOPS_04",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "LOOPS_04",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:16.214214Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0033,
+          "timestamp": "2026-12-27T11:40:10.444834+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "LOOPS_04",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 5.6423,
+          "timestamp": "2026-12-27T11:40:16.088256+00:00",
+          "details": {
+            "objective": "LOOPS_04",
+            "sources": [
+              "LOOPS_04.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "LOOPS_04_26",
+              "LOOPS_04_27"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 3.5380581000063103,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 0.0017,
+          "timestamp": "2026-12-27T11:40:16.090514+00:00",
+          "details": {
+            "exercise_id": "7e169b53-62b9-4b17-95a6-cc7b63c2c6fe",
+            "objective": "LOOPS_04",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "deterministic_policy",
+              "llm_called": false,
+              "fallback_used": false,
+              "priority_focuses": [
+                "break_continue_confusion"
+              ],
+              "reason": "A dominant misconception was identified.",
+              "generation_method": "hybrid",
+              "focus": "break_continue_confusion",
+              "variant": 5,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_loop_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:16.213000+00:00",
+          "details": {
+            "exercise_id": "7e169b53-62b9-4b17-95a6-cc7b63c2c6fe",
+            "objective": "LOOPS_04",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0009,
+          "timestamp": "2026-12-27T11:40:16.214226+00:00",
+          "details": {
+            "objective": "LOOPS_04",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "LOOPS_04",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "break_continue_confusion",
+            "active_misconceptions": {
+              "break_continue_confusion": 2
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "break_continue_confusion": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "objective": "FUNC_01",
+      "allowed_focuses": [
+        "function_call",
+        "function_parentheses"
+      ],
+      "lesson_focus": "function_call",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "function_call",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "[9, 9]",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 6.7472,
+      "assess_adapt_seconds": 0.0031,
+      "lesson": {
+        "objective_id": "FUNC_01",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Define and call functions\n\n### Focus on your current difficulty\n\nDefining a function does not execute its body. The body executes when the function is called.\n\n### Key concept\n\ndef defines a function with a name, parameters if needed, and an indented body. A function call executes its body.\n\n### Worked example\n\n```python\ndef announce():\n    print('Ready')\nprint('Before')\nannounce()\n```\n\nOutput:\n\n```text\nBefore\nReady\n```\n\nThe definition runs first, then the outer print, then the function call.\n\n### Other difficulties to review\n\n- A function name without parentheses refers to the function object; parentheses call it.\n\n### Other important points\n\n- The indented statements after def form the body; dedented statements are outside the function.\n\n### Remember\n\nDefining a function is not calling it. Use parentheses for the call and indent the body correctly.",
+        "targeted_misconceptions": [
+          "function_call",
+          "function_parentheses"
+        ],
+        "sources": [
+          "FUNC_01.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "FUNC_01_6",
+          "FUNC_01_7",
+          "FUNC_01_8"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 0.06483300001127645,
+        "generation_time": 5.014460799982771,
+        "created_at": "2026-12-27T11:40:21.303098Z"
+      },
+      "exercise": {
+        "exercise_id": "05444353-0987-49c2-8ac7-3ff932ea7692",
+        "objective_id": "FUNC_01",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code?",
+        "code_snippet": "items = []\ndef add_item():\n    items.append(9)\nadd_item()\nadd_item()\nprint(items)",
+        "options": [],
+        "expected_answer": "[9, 9]",
+        "explanation": "Output:\n[9, 9]\n\nDefining a function does not execute its body. The 2 explicit call(s) append 9 once per call.",
+        "misconceptions": {
+          "[]": "function_call",
+          "[9, 9, 9]": "function_call"
+        }
+      },
+      "assessment": {
+        "exercise_id": "05444353-0987-49c2-8ac7-3ff932ea7692",
+        "objective_id": "FUNC_01",
+        "student_answer": "[9, 9]",
+        "score": 1.0,
+        "feedback": "Correct! Output:\n[9, 9]\n\nDefining a function does not execute its body. The 2 explicit call(s) append 9 once per call.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:23.098384Z"
+      },
+      "adaptation": {
+        "objective_id": "FUNC_01",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "FUNC_01",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:23.099866Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0032,
+          "timestamp": "2026-12-27T11:40:16.221334+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "FUNC_01",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 5.0804,
+          "timestamp": "2026-12-27T11:40:21.303131+00:00",
+          "details": {
+            "objective": "FUNC_01",
+            "sources": [
+              "FUNC_01.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "FUNC_01_6",
+              "FUNC_01_7",
+              "FUNC_01_8"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 5.014460799982771,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.6649,
+          "timestamp": "2026-12-27T11:40:22.968539+00:00",
+          "details": {
+            "exercise_id": "05444353-0987-49c2-8ac7-3ff932ea7692",
+            "objective": "FUNC_01",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "function_call",
+                "function_parentheses"
+              ],
+              "generation_method": "hybrid",
+              "focus": "function_call",
+              "variant": 1,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_function_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:23.098400+00:00",
+          "details": {
+            "exercise_id": "05444353-0987-49c2-8ac7-3ff932ea7692",
+            "objective": "FUNC_01",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0011,
+          "timestamp": "2026-12-27T11:40:23.099879+00:00",
+          "details": {
+            "objective": "FUNC_01",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "FUNC_01",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "function_call",
+            "active_misconceptions": {
+              "function_parentheses": 1,
+              "function_call": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "function_call": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "objective": "FUNC_02",
+      "allowed_focuses": [
+        "argument_order",
+        "parameter_argument"
+      ],
+      "lesson_focus": "argument_order",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "parameter_argument",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "50",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 8.4464,
+      "assess_adapt_seconds": 0.0025,
+      "lesson": {
+        "objective_id": "FUNC_02",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Use parameters and arguments\n\n### Focus on your current difficulty\n\nPositional arguments bind to parameters in their declared order; reversing them can change the result.\n\n### Key concept\n\nParameters are the names in a function definition. Arguments are the values or expressions supplied in a call. Positional arguments bind in order.\n\n### Worked example\n\n```python\ndef subtract(a, b):\n    return a - b\nprint(subtract(4, 11))\n```\n\nOutput:\n\n```text\n-7\n```\n\na receives 4 and b receives 11, so the result is 4 minus 11.\n\n### Other difficulties to review\n\n- A parameter is a name in the definition; an argument is supplied by the caller.\n\n### Other important points\n\n- Required parameters must receive arguments. An argument count that does not match the signature can raise TypeError; defaults may make some arguments optional.\n\n### Remember\n\nMatch supplied arguments to parameters, considering positional order and any defaults or keyword arguments.",
+        "targeted_misconceptions": [
+          "parameter_argument",
+          "argument_order"
+        ],
+        "sources": [
+          "FUNC_02.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "FUNC_02_11",
+          "FUNC_02_9",
+          "FUNC_02_10"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.094457400002284,
+        "generation_time": 4.788951900001848,
+        "created_at": "2026-12-27T11:40:29.994939Z"
+      },
+      "exercise": {
+        "exercise_id": "7ad3c880-1f31-4e2b-aa0f-b638e39cef56",
+        "objective_id": "FUNC_02",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code?",
+        "code_snippet": "def double(value):\n    return value * 2\nnumber = 21\nprint(double(number + 4))",
+        "options": [],
+        "expected_answer": "50",
+        "explanation": "Output:\n50\n\nvalue is the parameter in the definition. The expression number + 4 evaluates to 25, the argument passed to it. The function doubles that argument.",
+        "misconceptions": {
+          "42": "parameter_argument"
+        }
+      },
+      "assessment": {
+        "exercise_id": "7ad3c880-1f31-4e2b-aa0f-b638e39cef56",
+        "objective_id": "FUNC_02",
+        "student_answer": "50",
+        "score": 1.0,
+        "feedback": "Correct! Output:\n50\n\nvalue is the parameter in the definition. The expression number + 4 evaluates to 25, the argument passed to it. The function doubles that argument.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:31.672155Z"
+      },
+      "adaptation": {
+        "objective_id": "FUNC_02",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "FUNC_02",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:31.673320Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0037,
+          "timestamp": "2026-12-27T11:40:23.108336+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "FUNC_02",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 6.885,
+          "timestamp": "2026-12-27T11:40:29.994969+00:00",
+          "details": {
+            "objective": "FUNC_02",
+            "sources": [
+              "FUNC_02.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "FUNC_02_11",
+              "FUNC_02_9",
+              "FUNC_02_10"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 4.788951900001848,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.5592,
+          "timestamp": "2026-12-27T11:40:31.554787+00:00",
+          "details": {
+            "exercise_id": "7ad3c880-1f31-4e2b-aa0f-b638e39cef56",
+            "objective": "FUNC_02",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "parameter_argument",
+                "argument_order"
+              ],
+              "generation_method": "hybrid",
+              "focus": "parameter_argument",
+              "variant": 13,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_function_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:31.672167+00:00",
+          "details": {
+            "exercise_id": "7ad3c880-1f31-4e2b-aa0f-b638e39cef56",
+            "objective": "FUNC_02",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0009,
+          "timestamp": "2026-12-27T11:40:31.673332+00:00",
+          "details": {
+            "objective": "FUNC_02",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "FUNC_02",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "parameter_argument",
+            "active_misconceptions": {
+              "parameter_argument": 1,
+              "argument_order": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "parameter_argument": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "objective": "FUNC_03",
+      "allowed_focuses": [
+        "print_return_confusion"
+      ],
+      "lesson_focus": "print_return_confusion",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "print_return_confusion",
+      "exercise_focus_correct": true,
+      "exercise_planner": "deterministic_policy",
+      "exercise_planner_llm_called": false,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "13\n15",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 6.1779,
+      "assess_adapt_seconds": 0.0024,
+      "lesson": {
+        "objective_id": "FUNC_03",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Understand print() and return\n\n### Focus on your current difficulty\n\nDisplaying a value is not the same as returning it to the caller.\n\n### Key concept\n\nprint() displays a value and returns None. return sends a value to the caller and ends the current function call. Without an explicit return value, a function returns None.\n\n### Worked example\n\n```python\ndef show():\n    print(6)\n    return 9\nresult = show()\nprint(result)\n```\n\nOutput:\n\n```text\n6\n9\n```\n\nThe inner print displays 6, and the outer print displays the returned value 9.\n\n### Other important points\n\n- Once return executes, later statements in that function call do not run.\n- A function without an explicit return value returns None, even if it prints something.\n\n### Remember\n\nSeparate what is displayed from what is returned and stored. Follow every print in execution order.",
+        "targeted_misconceptions": [
+          "print_return_confusion"
+        ],
+        "sources": [
+          "FUNC_03.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "FUNC_03_14",
+          "FUNC_03_12",
+          "FUNC_03_13"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.1023722999962047,
+        "generation_time": 4.070343300001696,
+        "created_at": "2026-12-27T11:40:37.859094Z"
+      },
+      "exercise": {
+        "exercise_id": "df884c44-7c08-42db-bffc-19f6d74029f5",
+        "objective_id": "FUNC_03",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What is the output of the following code? Give each output line in order.",
+        "code_snippet": "def show():\n    print(13)\n    return 15\nresult = show()\nprint(result)",
+        "options": [],
+        "expected_answer": "13\n15",
+        "explanation": "Output:\n13\n15\n\nThe first print displays 13. The call returns 15, so the second print displays 15 on a separate line.",
+        "misconceptions": {
+          "13\n13": "print_return_confusion",
+          "15": "print_return_confusion"
+        }
+      },
+      "assessment": {
+        "exercise_id": "df884c44-7c08-42db-bffc-19f6d74029f5",
+        "objective_id": "FUNC_03",
+        "student_answer": "13\n15",
+        "score": 1.0,
+        "feedback": "Correct! Output:\n\n```text\n13\n15\n```\n\nThe first print displays 13. The call returns 15, so the second print displays 15 on a separate line.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:37.968996Z"
+      },
+      "adaptation": {
+        "objective_id": "FUNC_03",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "FUNC_03",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:37.970157Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0045,
+          "timestamp": "2026-12-27T11:40:31.683088+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "FUNC_03",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 6.1739,
+          "timestamp": "2026-12-27T11:40:37.859122+00:00",
+          "details": {
+            "objective": "FUNC_03",
+            "sources": [
+              "FUNC_03.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "FUNC_03_14",
+              "FUNC_03_12",
+              "FUNC_03_13"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 4.070343300001696,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 0.0015,
+          "timestamp": "2026-12-27T11:40:37.861184+00:00",
+          "details": {
+            "exercise_id": "df884c44-7c08-42db-bffc-19f6d74029f5",
+            "objective": "FUNC_03",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "deterministic_policy",
+              "llm_called": false,
+              "fallback_used": false,
+              "priority_focuses": [
+                "print_return_confusion"
+              ],
+              "reason": "A dominant misconception was identified.",
+              "generation_method": "hybrid",
+              "focus": "print_return_confusion",
+              "variant": 5,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_function_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:37.969010+00:00",
+          "details": {
+            "exercise_id": "df884c44-7c08-42db-bffc-19f6d74029f5",
+            "objective": "FUNC_03",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0009,
+          "timestamp": "2026-12-27T11:40:37.970167+00:00",
+          "details": {
+            "objective": "FUNC_03",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "FUNC_03",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "print_return_confusion",
+            "active_misconceptions": {
+              "print_return_confusion": 2
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "print_return_confusion": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "objective": "FUNC_04",
+      "allowed_focuses": [
+        "global_modification",
+        "local_access"
+      ],
+      "lesson_focus": "local_access",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "local_access",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "NameError",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 6.4462,
+      "assess_adapt_seconds": 0.0032,
+      "lesson": {
+        "objective_id": "FUNC_04",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Understand variable scope\n\n### Focus on your current difficulty\n\nA name defined only inside a function cannot normally be accessed by name outside it. Use a returned value if the caller needs it.\n\n### Key concept\n\nA local name is bound inside a function. Reading a global name is possible when it is not shadowed by a local binding. Assigning to a name inside a function normally creates a local binding unless declared global or nonlocal as appropriate.\n\n### Worked example\n\n```python\ndef create():\n    local_value = 13\n    return local_value\nresult = create()\nprint(result)\n```\n\nOutput:\n\n```text\n13\n```\n\nThe caller accesses the returned value through result, not through the local name.\n\n### Other difficulties to review\n\n- Assigning to a name inside a function normally creates a local binding. A global declaration allows rebinding the global name; returning a value is often clearer.\n\n### Other important points\n\n- A local name and a global name with the same spelling can refer to different values.\n\n### Remember\n\nDistinguish local and global bindings. A local assignment does not normally rebind a global name of the same spelling.",
+        "targeted_misconceptions": [
+          "local_access",
+          "global_modification"
+        ],
+        "sources": [
+          "FUNC_04.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "FUNC_04_15",
+          "FUNC_04_18",
+          "FUNC_04_17"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 0.06388920001336373,
+        "generation_time": 4.6881055000121705,
+        "created_at": "2026-12-27T11:40:42.731578Z"
+      },
+      "exercise": {
+        "exercise_id": "f25e0d45-ace4-430e-8dfe-d6368a95fd11",
+        "objective_id": "FUNC_04",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "What happens when the following code runs? If an error occurs, identify the exception class.",
+        "code_snippet": "def setup():\n    local_value = 20\n    return local_value\nsetup()\nprint(local_value)",
+        "options": [],
+        "expected_answer": "NameError",
+        "explanation": "Exception:\nNameError\n\nlocal_value exists only in the function's local scope. Calling the function does not create that name in the global scope, even if it returns a value.",
+        "misconceptions": {
+          "20": "local_access"
+        }
+      },
+      "assessment": {
+        "exercise_id": "f25e0d45-ace4-430e-8dfe-d6368a95fd11",
+        "objective_id": "FUNC_04",
+        "student_answer": "NameError",
+        "score": 1.0,
+        "feedback": "Correct! Exception:\nNameError\n\nlocal_value exists only in the function's local scope. Calling the function does not create that name in the global scope, even if it returns a value.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:44.566422Z"
+      },
+      "adaptation": {
+        "objective_id": "FUNC_04",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "FUNC_04",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:44.568017Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0029,
+          "timestamp": "2026-12-27T11:40:37.977538+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "FUNC_04",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 4.753,
+          "timestamp": "2026-12-27T11:40:42.731604+00:00",
+          "details": {
+            "objective": "FUNC_04",
+            "sources": [
+              "FUNC_04.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "FUNC_04_15",
+              "FUNC_04_18",
+              "FUNC_04_17"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 4.6881055000121705,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.6914,
+          "timestamp": "2026-12-27T11:40:44.423589+00:00",
+          "details": {
+            "exercise_id": "f25e0d45-ace4-430e-8dfe-d6368a95fd11",
+            "objective": "FUNC_04",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "local_access",
+                "global_modification"
+              ],
+              "generation_method": "hybrid",
+              "focus": "local_access",
+              "variant": 12,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_function_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:44.566438+00:00",
+          "details": {
+            "exercise_id": "f25e0d45-ace4-430e-8dfe-d6368a95fd11",
+            "objective": "FUNC_04",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0012,
+          "timestamp": "2026-12-27T11:40:44.568028+00:00",
+          "details": {
+            "objective": "FUNC_04",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "FUNC_04",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "local_access",
+            "active_misconceptions": {
+              "local_access": 1,
+              "global_modification": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "local_access": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "objective": "COND_01",
+      "allowed_focuses": [
+        "comparison_boundary",
+        "comparison_equality"
+      ],
+      "lesson_focus": "comparison_equality",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "comparison_equality",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "32",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 6.4712,
+      "assess_adapt_seconds": 0.0031,
+      "lesson": {
+        "objective_id": "COND_01",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Comparison operators\n\n### Focus on your current difficulty\n\n== checks whether two values are equal; != checks whether they differ.\n\n### Key concept\n\nComparisons evaluate to True or False. == tests equality, != inequality, and <, <=, >, >= compare values.\n\n### Worked example\n\n```python\na = 4\nb = 4\nprint(a == b)\nprint(a != b)\n```\n\nOutput:\n\n```text\nTrue\nFalse\n```\n\nBoth values are 4, so equality is true and inequality is false.\n\n### Other difficulties to review\n\n- <= and >= include equality; < and > do not.\n\n### Remember\n\nUse == for equality, not assignment. Check whether a boundary is included.",
+        "targeted_misconceptions": [
+          "comparison_equality",
+          "comparison_boundary"
+        ],
+        "sources": [
+          "COND_01.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "COND_01_0"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.1263944000238553,
+        "generation_time": 2.8035462999832816,
+        "created_at": "2026-12-27T11:40:49.509958Z"
+      },
+      "exercise": {
+        "exercise_id": "a758f65c-02c1-4624-9433-39f08ad906c4",
+        "objective_id": "COND_01",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "Output prediction: What is the exact output?",
+        "code_snippet": "a = 22\nb = 22\nif a == b:\n    result = 32\nelse:\n    result = 42\nprint(result)",
+        "options": [],
+        "expected_answer": "32",
+        "explanation": "== tests equality; != tests inequality. The result is 32.",
+        "misconceptions": {
+          "42": "comparison_equality"
+        }
+      },
+      "assessment": {
+        "exercise_id": "a758f65c-02c1-4624-9433-39f08ad906c4",
+        "objective_id": "COND_01",
+        "student_answer": "32",
+        "score": 1.0,
+        "feedback": "Correct! == tests equality; != tests inequality. The result is 32.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:51.160639Z"
+      },
+      "adaptation": {
+        "objective_id": "COND_01",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "COND_01",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:51.162099Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0042,
+          "timestamp": "2026-12-27T11:40:44.577522+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "COND_01",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 4.931,
+          "timestamp": "2026-12-27T11:40:49.509984+00:00",
+          "details": {
+            "objective": "COND_01",
+            "sources": [
+              "COND_01.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "COND_01_0"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 2.8035462999832816,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.5382,
+          "timestamp": "2026-12-27T11:40:51.048821+00:00",
+          "details": {
+            "exercise_id": "a758f65c-02c1-4624-9433-39f08ad906c4",
+            "objective": "COND_01",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "comparison_equality",
+                "comparison_boundary"
+              ],
+              "generation_method": "hybrid",
+              "focus": "comparison_equality",
+              "variant": 12,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_condition_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:51.160653+00:00",
+          "details": {
+            "exercise_id": "a758f65c-02c1-4624-9433-39f08ad906c4",
+            "objective": "COND_01",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0011,
+          "timestamp": "2026-12-27T11:40:51.162113+00:00",
+          "details": {
+            "objective": "COND_01",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "COND_01",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "comparison_equality",
+            "active_misconceptions": {
+              "comparison_equality": 1,
+              "comparison_boundary": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "comparison_equality": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "objective": "COND_02",
+      "allowed_focuses": [
+        "if_else_exclusive",
+        "if_indentation"
+      ],
+      "lesson_focus": "if_indentation",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "if_indentation",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "25",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 5.793,
+      "assess_adapt_seconds": 0.0032,
+      "lesson": {
+        "objective_id": "COND_02",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## If and else\n\n### Focus on your current difficulty\n\nA dedented statement after an if block runs whether or not its condition is true.\n\n### Key concept\n\nAn if statement executes its indented body when the condition is true. An optional else branch runs when the condition is false.\n\n### Worked example\n\n```python\ntotal = 5\nif total > 10:\n    total += 4\ntotal += 2\nprint(total)\n```\n\nOutput:\n\n```text\n7\n```\n\nThe condition is false, so only the unindented addition of two runs.\n\n### Other difficulties to review\n\n- In an if/else pair exactly one branch runs.\n\n### Remember\n\nTrace the condition, then the matching indented block and the statements after it.",
+        "targeted_misconceptions": [
+          "if_indentation",
+          "if_else_exclusive"
+        ],
+        "sources": [
+          "COND_02.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "COND_02_1"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 0.09004750000895001,
+        "generation_time": 3.9157908000051975,
+        "created_at": "2026-12-27T11:40:55.177925Z"
+      },
+      "exercise": {
+        "exercise_id": "455dbee6-3bc0-45af-8b1c-c2bccf7f0dea",
+        "objective_id": "COND_02",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "Output prediction: What is the exact output?",
+        "code_snippet": "value = 23\nresult = 23\nif value < 23:\n    result += 5\nresult += 2\nprint(result)",
+        "options": [],
+        "expected_answer": "25",
+        "explanation": "Only the indented body is conditional; the dedented statement always runs. The result is 25.",
+        "misconceptions": {
+          "23": "if_indentation"
+        }
+      },
+      "assessment": {
+        "exercise_id": "455dbee6-3bc0-45af-8b1c-c2bccf7f0dea",
+        "objective_id": "COND_02",
+        "student_answer": "25",
+        "score": 1.0,
+        "feedback": "Correct! Only the indented body is conditional; the dedented statement always runs. The result is 25.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:40:57.088429Z"
+      },
+      "adaptation": {
+        "objective_id": "COND_02",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "COND_02",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:40:57.089952Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0034,
+          "timestamp": "2026-12-27T11:40:51.170064+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "COND_02",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 4.0068,
+          "timestamp": "2026-12-27T11:40:55.177953+00:00",
+          "details": {
+            "objective": "COND_02",
+            "sources": [
+              "COND_02.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "COND_02_1"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 3.9157908000051975,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.7846,
+          "timestamp": "2026-12-27T11:40:56.963009+00:00",
+          "details": {
+            "exercise_id": "455dbee6-3bc0-45af-8b1c-c2bccf7f0dea",
+            "objective": "COND_02",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "if_indentation",
+                "if_else_exclusive"
+              ],
+              "generation_method": "hybrid",
+              "focus": "if_indentation",
+              "variant": 13,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_condition_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:40:57.088454+00:00",
+          "details": {
+            "exercise_id": "455dbee6-3bc0-45af-8b1c-c2bccf7f0dea",
+            "objective": "COND_02",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0011,
+          "timestamp": "2026-12-27T11:40:57.089972+00:00",
+          "details": {
+            "objective": "COND_02",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "COND_02",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "if_indentation",
+            "active_misconceptions": {
+              "if_indentation": 1,
+              "if_else_exclusive": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "if_indentation": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "objective": "COND_03",
+      "allowed_focuses": [
+        "elif_fallback",
+        "elif_order"
+      ],
+      "lesson_focus": "elif_order",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "elif_order",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "33",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 7.3747,
+      "assess_adapt_seconds": 0.0033,
+      "lesson": {
+        "objective_id": "COND_03",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Elif and branch ordering\n\n### Focus on your current difficulty\n\nWhen several conditions are true, only the first true branch in an if/elif chain executes.\n\n### Key concept\n\nAn if/elif/else chain checks conditions in order and executes only the first matching branch. else is optional.\n\n### Worked example\n\n```python\nscore = 18\nif score >= 15:\n    print(3)\nelif score >= 10:\n    print(2)\nelse:\n    print(1)\n```\n\nOutput:\n\n```text\n3\n```\n\nBoth comparisons would be true, but the first branch wins.\n\n### Other difficulties to review\n\n- else runs only when all preceding conditions in the chain are false.\n\n### Remember\n\nOrder conditions deliberately. Place the fallback in else when no preceding condition matches.",
+        "targeted_misconceptions": [
+          "elif_order",
+          "elif_fallback"
+        ],
+        "sources": [
+          "COND_03.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "COND_03_2",
+          "COND_03_3"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.141340300004231,
+        "generation_time": 3.6815421000064816,
+        "created_at": "2026-12-27T11:41:02.923219Z"
+      },
+      "exercise": {
+        "exercise_id": "f7129c99-be14-4c7f-a278-83e3b6e33508",
+        "objective_id": "COND_03",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "Output prediction: What is the exact output?",
+        "code_snippet": "value = 23\nif value > 21:\n    result = 33\nelif value > 22:\n    result = 43\nelse:\n    result = 53\nprint(result)",
+        "options": [],
+        "expected_answer": "33",
+        "explanation": "Only the first true branch of an if/elif/else chain runs. The result is 33.",
+        "misconceptions": {
+          "43": "elif_order"
+        }
+      },
+      "assessment": {
+        "exercise_id": "f7129c99-be14-4c7f-a278-83e3b6e33508",
+        "objective_id": "COND_03",
+        "student_answer": "33",
+        "score": 1.0,
+        "feedback": "Correct! Only the first true branch of an if/elif/else chain runs. The result is 33.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:41:04.593742Z"
+      },
+      "adaptation": {
+        "objective_id": "COND_03",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "COND_03",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:41:04.595322Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0033,
+          "timestamp": "2026-12-27T11:40:57.098111+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "COND_03",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 5.8239,
+          "timestamp": "2026-12-27T11:41:02.923247+00:00",
+          "details": {
+            "objective": "COND_03",
+            "sources": [
+              "COND_03.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "COND_03_2",
+              "COND_03_3"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 3.6815421000064816,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.549,
+          "timestamp": "2026-12-27T11:41:04.472809+00:00",
+          "details": {
+            "exercise_id": "f7129c99-be14-4c7f-a278-83e3b6e33508",
+            "objective": "COND_03",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "elif_order",
+                "elif_fallback"
+              ],
+              "generation_method": "hybrid",
+              "focus": "elif_order",
+              "variant": 13,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_condition_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0001,
+          "timestamp": "2026-12-27T11:41:04.593757+00:00",
+          "details": {
+            "exercise_id": "f7129c99-be14-4c7f-a278-83e3b6e33508",
+            "objective": "COND_03",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0012,
+          "timestamp": "2026-12-27T11:41:04.595336+00:00",
+          "details": {
+            "objective": "COND_03",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "COND_03",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "elif_order",
+            "active_misconceptions": {
+              "elif_order": 1,
+              "elif_fallback": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "elif_order": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "objective": "COND_04",
+      "allowed_focuses": [
+        "boolean_and_or",
+        "boolean_not"
+      ],
+      "lesson_focus": "boolean_and_or",
+      "lesson_focus_correct": true,
+      "lesson_example_verified": true,
+      "live_lesson_success": true,
+      "lesson_fallback": false,
+      "exercise_focus": "boolean_and_or",
+      "exercise_focus_correct": true,
+      "exercise_planner": "llm",
+      "exercise_planner_llm_called": true,
+      "exercise_planner_fallback": false,
+      "exercise_output_verified": true,
+      "actual_python_output": "42",
+      "grade_correct": true,
+      "decision_correct": true,
+      "prepare_seconds": 6.8958,
+      "assess_adapt_seconds": 0.0026,
+      "lesson": {
+        "objective_id": "COND_04",
+        "learner_level": "advanced",
+        "difficulty": 2,
+        "explanation": "## Boolean operators\n\n### Focus on your current difficulty\n\nFor Boolean conditions, and is true only when both are true, whereas or is true when at least one is true.\n\n### Key concept\n\nand requires both Boolean operands to be true; or requires at least one; not reverses truth. Parentheses make grouping explicit.\n\n### Worked example\n\n```python\nx = 4\nprint((x > 0) and (x > 10))\nprint((x > 0) or (x > 10))\n```\n\nOutput:\n\n```text\nFalse\nTrue\n```\n\nOnly the first comparison is true. The conjunction is false and the disjunction is true.\n\n### Other difficulties to review\n\n- not negates a Boolean condition.\n\n### Remember\n\nEvaluate each comparison, then combine the Boolean results. Use parentheses for clarity.",
+        "targeted_misconceptions": [
+          "boolean_and_or",
+          "boolean_not"
+        ],
+        "sources": [
+          "COND_04.md",
+          "lesson_catalog.py"
+        ],
+        "retrieved_chunks": [
+          "COND_04_4",
+          "COND_04_5"
+        ],
+        "model_name": "qwen3:1.7b",
+        "retrieval_time": 2.120373300014762,
+        "generation_time": 3.2281909000012092,
+        "created_at": "2026-12-27T11:41:09.956419Z"
+      },
+      "exercise": {
+        "exercise_id": "6f3324f0-8583-427c-9e40-847f52677101",
+        "objective_id": "COND_04",
+        "difficulty": 2,
+        "exercise_type": "code_output",
+        "confirmation": false,
+        "question": "Output prediction: What is the exact output?",
+        "code_snippet": "a = 22\nb = 23\nif (a > b) or (b < a):\n    result = 32\nelse:\n    result = 42\nprint(result)",
+        "options": [],
+        "expected_answer": "42",
+        "explanation": "and needs both operands true; or needs at least one true. The result is 42.",
+        "misconceptions": {
+          "32": "boolean_and_or"
+        }
+      },
+      "assessment": {
+        "exercise_id": "6f3324f0-8583-427c-9e40-847f52677101",
+        "objective_id": "COND_04",
+        "student_answer": "42",
+        "score": 1.0,
+        "feedback": "Correct! and needs both operands true; or needs at least one true. The result is 42.",
+        "misconceptions": [],
+        "evaluation_method": "deterministic",
+        "verification_status": "not_required",
+        "verifier_verdict": null,
+        "baseline_score": null,
+        "assessment_model": null,
+        "minor_error_only": false,
+        "created_at": "2026-12-27T11:41:11.606632Z"
+      },
+      "adaptation": {
+        "objective_id": "COND_04",
+        "previous_mastery": 0.657,
+        "updated_mastery": 0.7599,
+        "previous_difficulty": 2,
+        "updated_difficulty": 2,
+        "next_action": "practice",
+        "next_objective": "COND_04",
+        "targeted_misconceptions": [],
+        "reason": "Practice streak: 1/3. Continue at this level.",
+        "created_at": "2026-12-27T11:41:11.607857Z"
+      },
+      "trace": [
+        {
+          "node": "diagnose",
+          "duration": 0.0037,
+          "timestamp": "2026-12-27T11:41:04.604599+00:00",
+          "details": {
+            "level": "advanced",
+            "objective": "COND_04",
+            "questions": 24
+          }
+        },
+        {
+          "node": "explain",
+          "duration": 5.3502,
+          "timestamp": "2026-12-27T11:41:09.956446+00:00",
+          "details": {
+            "objective": "COND_04",
+            "sources": [
+              "COND_04.md",
+              "lesson_catalog.py"
+            ],
+            "chunks": [
+              "COND_04_4",
+              "COND_04_5"
+            ],
+            "model": "qwen3:1.7b",
+            "generation_time": 3.2281909000012092,
+            "guardrail": {
+              "status": "not_covered",
+              "checked_examples": 0,
+              "issues": [],
+              "fallback_used": false
+            }
+          }
+        },
+        {
+          "node": "practise",
+          "duration": 1.5435,
+          "timestamp": "2026-12-27T11:41:11.500535+00:00",
+          "details": {
+            "exercise_id": "6f3324f0-8583-427c-9e40-847f52677101",
+            "objective": "COND_04",
+            "difficulty": 2,
+            "type": "code_output",
+            "recovery": {
+              "planner": "llm",
+              "llm_called": true,
+              "fallback_used": false,
+              "priority_focuses": [
+                "boolean_and_or",
+                "boolean_not"
+              ],
+              "generation_method": "hybrid",
+              "focus": "boolean_and_or",
+              "variant": 12,
+              "exercise_family": "output_prediction",
+              "answer_computed_by": "python",
+              "quality_check": "passed",
+              "source": "hybrid_condition_generator",
+              "status": "generated",
+              "requested_difficulty": 2,
+              "actual_difficulty": 2,
+              "model": "qwen3:1.7b"
+            },
+            "history_size": 1
+          }
+        },
+        {
+          "node": "assess",
+          "duration": 0.0,
+          "timestamp": "2026-12-27T11:41:11.606644+00:00",
+          "details": {
+            "exercise_id": "6f3324f0-8583-427c-9e40-847f52677101",
+            "objective": "COND_04",
+            "score": 1.0,
+            "method": "deterministic",
+            "misconceptions": [],
+            "verification_status": "not_required",
+            "verifier_verdict": null,
+            "baseline_score": null,
+            "assessment_model": null,
+            "confirmation": false,
+            "provisional": false
+          }
+        },
+        {
+          "node": "adapt",
+          "duration": 0.0009,
+          "timestamp": "2026-12-27T11:41:11.607868+00:00",
+          "details": {
+            "objective": "COND_04",
+            "previous_mastery": 0.657,
+            "updated_mastery": 0.7599,
+            "previous_difficulty": 2,
+            "updated_difficulty": 2,
+            "next_action": "practice",
+            "next_objective": "COND_04",
+            "targeted_misconceptions": [],
+            "reason": "Practice streak: 1/3. Continue at this level.",
+            "assessed_focus": "boolean_and_or",
+            "active_misconceptions": {
+              "boolean_and_or": 1,
+              "boolean_not": 1
+            },
+            "resolved_misconceptions": [],
+            "focus_recovery_streaks": {
+              "boolean_and_or": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "fault_injection": {
+    "id": "P03",
+    "objective": "LOOPS_03",
+    "allowed_focuses": [
+      "while_condition",
+      "while_infinite"
+    ],
+    "lesson_focus": null,
+    "lesson_focus_correct": false,
+    "lesson_example_verified": false,
+    "live_lesson_success": false,
+    "lesson_fallback": true,
+    "exercise_focus": "while_condition",
+    "exercise_focus_correct": true,
+    "exercise_planner": "deterministic_fallback",
+    "exercise_planner_llm_called": true,
+    "exercise_planner_fallback": true,
+    "exercise_output_verified": true,
+    "actual_python_output": "[13, 15, 17]",
+    "grade_correct": true,
+    "decision_correct": true,
+    "prepare_seconds": 0.0055,
+    "assess_adapt_seconds": 0.0032,
+    "lesson": {
+      "objective_id": "LOOPS_03",
+      "learner_level": "advanced",
+      "difficulty": 2,
+      "explanation": "# Use while loops\n\nObjective ID: LOOPS_03\nChapter: loops\n\n## Learning objective\n\nRepeat instructions while a condition remains true.\n\n## Definition\n\nA while loop evaluates a condition before each iteration.\n\nThe loop body executes while the condition is true.\nIf the condition is initially false, the body does not execute.\n\n## Syntax\n\n```python\nwhile condition:\n    instruction\n```\n\n## Beginner example\n\n```python\ni = 0\n\nwhile i < 3:\n    print(i)\n    i += 1\n```\n\nOutput: 0, 1, 2.\n\n## Intermediate example\n\n```python\ncount = 5\n\nwhile count > 0:\n    print(count)\n    count -= 1\n```\n\nThe loop stops when count reaches 0.\n\n## Advanced example\n\n```python\nnumber = 64\nsteps = 0\n\nwhile number > 1:\n    number //= 2\n    steps += 1\n\nprint(steps)\n# 6\n```\n\n## Common misconceptions\n\n### while_infinite\n\nIncorrect belief:\nThe loop variable updates automatically.\n\nCorrection:\nThe programmer must update the relevant state\nwhen necessary for the condition to become false.\n\n### while_condition\n\nIncorrect belief:\nA while loop normally stops when its condition is true.\n\nCorrection:\nIt continues while the condition is true.\n\n### while_initialization\n\nIncorrect belief:\nA variable can be used before it is initialized.\n\nCorrection:\nInitialize variables before evaluating the condition.\n\n## Key takeaways\n\n- The condition is evaluated before each iteration.\n- The loop normally stops when the condition is false.\n- Incorrect state updates can cause infinite loops.\n\n## Source\n\nhttps://docs.python.org/3/reference/compound_stmts.html#the-while-statement",
+      "targeted_misconceptions": [],
+      "sources": [
+        "LOOPS_03.md"
+      ],
+      "retrieved_chunks": [],
+      "model_name": "curated_fallback",
+      "retrieval_time": 0.0,
+      "generation_time": 0.0,
+      "created_at": "2026-12-27T11:41:11.619862Z"
+    },
+    "exercise": {
+      "exercise_id": "7c4b3aa7-fd8d-479d-a0ee-7548b8bdfcdb",
+      "objective_id": "LOOPS_03",
+      "difficulty": 2,
+      "exercise_type": "code_output",
+      "confirmation": false,
+      "question": "What is the output of the following code?",
+      "code_snippet": "result = []\ni = 13\nwhile i < 19:\n    result.append(i)\n    i += 2\nprint(result)",
+      "options": [],
+      "expected_answer": "[13, 15, 17]",
+      "explanation": "Output: [13, 15, 17]\n\nThe condition i < 19 is checked before each iteration, so 19 is excluded.",
+      "misconceptions": {
+        "[13, 15, 17, 19]": "while_condition",
+        "[13, 15]": "while_condition"
+      }
+    },
+    "assessment": {
+      "exercise_id": "7c4b3aa7-fd8d-479d-a0ee-7548b8bdfcdb",
+      "objective_id": "LOOPS_03",
+      "student_answer": "[13, 15, 17]",
+      "score": 1.0,
+      "feedback": "Correct! Output: [13, 15, 17]\n\nThe condition i < 19 is checked before each iteration, so 19 is excluded.",
+      "misconceptions": [],
+      "evaluation_method": "deterministic",
+      "verification_status": "not_required",
+      "verifier_verdict": null,
+      "baseline_score": null,
+      "assessment_model": null,
+      "minor_error_only": false,
+      "created_at": "2026-12-27T11:41:11.680455Z"
+    },
+    "adaptation": {
+      "objective_id": "LOOPS_03",
+      "previous_mastery": 0.657,
+      "updated_mastery": 0.7599,
+      "previous_difficulty": 2,
+      "updated_difficulty": 2,
+      "next_action": "practice",
+      "next_objective": "LOOPS_03",
+      "targeted_misconceptions": [],
+      "reason": "Practice streak: 1/3. Continue at this level.",
+      "created_at": "2026-12-27T11:41:11.682141Z"
+    },
+    "trace": [
+      {
+        "node": "diagnose",
+        "duration": 0.0033,
+        "timestamp": "2026-12-27T11:41:11.615614+00:00",
+        "details": {
+          "level": "advanced",
+          "objective": "LOOPS_03",
+          "questions": 24
+        }
+      },
+      {
+        "node": "explain",
+        "duration": 0.0025,
+        "timestamp": "2026-12-27T11:41:11.620046+00:00",
+        "details": {
+          "objective": "LOOPS_03",
+          "sources": [
+            "LOOPS_03.md"
+          ],
+          "chunks": [],
+          "model": "curated_fallback",
+          "generation_time": 0.0,
+          "guardrail": {
+            "status": "fallback",
+            "checked_examples": 0,
+            "fallback_used": true,
+            "issues": [
+              "Explanation generation failed."
+            ],
+            "error_type": "ConnectionError",
+            "reason": "Simulated RAG unavailable",
+            "attempted_model": "qwen3:1.7b",
+            "recovery_time": 0.0017
+          }
+        }
+      },
+      {
+        "node": "practise",
+        "duration": 0.0015,
+        "timestamp": "2026-12-27T11:41:11.622037+00:00",
+        "details": {
+          "exercise_id": "7c4b3aa7-fd8d-479d-a0ee-7548b8bdfcdb",
+          "objective": "LOOPS_03",
+          "difficulty": 2,
+          "type": "code_output",
+          "recovery": {
+            "planner": "deterministic_fallback",
+            "llm_called": true,
+            "fallback_used": true,
+            "priority_focuses": [
+              "while_infinite",
+              "while_condition"
+            ],
+            "error_type": "ConnectionError",
+            "reason": "Simulated planner unavailable",
+            "generation_method": "hybrid",
+            "focus": "while_condition",
+            "variant": 5,
+            "exercise_family": "output_prediction",
+            "answer_computed_by": "python",
+            "quality_check": "passed",
+            "source": "hybrid_loop_generator",
+            "status": "fallback",
+            "requested_difficulty": 2,
+            "actual_difficulty": 2,
+            "attempted_model": "qwen3:1.7b"
+          },
+          "history_size": 1
+        }
+      },
+      {
+        "node": "assess",
+        "duration": 0.0001,
+        "timestamp": "2026-12-27T11:41:11.680471+00:00",
+        "details": {
+          "exercise_id": "7c4b3aa7-fd8d-479d-a0ee-7548b8bdfcdb",
+          "objective": "LOOPS_03",
+          "score": 1.0,
+          "method": "deterministic",
+          "misconceptions": [],
+          "verification_status": "not_required",
+          "verifier_verdict": null,
+          "baseline_score": null,
+          "assessment_model": null,
+          "confirmation": false,
+          "provisional": false
+        }
+      },
+      {
+        "node": "adapt",
+        "duration": 0.0011,
+        "timestamp": "2026-12-27T11:41:11.682153+00:00",
+        "details": {
+          "objective": "LOOPS_03",
+          "previous_mastery": 0.657,
+          "updated_mastery": 0.7599,
+          "previous_difficulty": 2,
+          "updated_difficulty": 2,
+          "next_action": "practice",
+          "next_objective": "LOOPS_03",
+          "targeted_misconceptions": [],
+          "reason": "Practice streak: 1/3. Continue at this level.",
+          "assessed_focus": "while_condition",
+          "active_misconceptions": {
+            "while_condition": 1,
+            "while_infinite": 1
+          },
+          "resolved_misconceptions": [],
+          "focus_recovery_streaks": {
+            "while_condition": 1
+          }
+        }
+      }
+    ],
+    "fault_injection_passed": true
+  },
+  "summary": {
+    "requested": 12,
+    "completed": 12,
+    "errors": 0,
+    "live_lesson_success": 12,
+    "lesson_fallback": 0,
+    "lesson_focus_correct": 12,
+    "lesson_example_verified": 12,
+    "exercise_focus_correct": 12,
+    "exercise_planner_llm_called": 9,
+    "exercise_planner_fallback": 0,
+    "exercise_output_verified": 12,
+    "grade_correct": 12,
+    "decision_correct": 12,
+    "mean_prepare_seconds": 7.175,
+    "median_prepare_seconds": 6.8215,
+    "mean_assess_adapt_seconds": 0.0029,
+    "fault_injection_passed": true
+  }
+}

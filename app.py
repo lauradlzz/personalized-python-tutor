@@ -5,8 +5,6 @@ import base64
 from html import escape
 from uuid import uuid4
 
-import streamlit.components.v1 as components
-
 import streamlit as st
 
 from config import settings
@@ -17,7 +15,7 @@ from src.guardrails.recovery import AssessmentUnavailableError
 from src.skills.adaptation import is_objective_mastered
 from src.tools.data_loader import load_learning_objectives, load_diagnostic_questions
 from src.ui.navigation import route_for
-from src.ui.presentation import emphasize_python, progress_bar, answer_card, screen_identity
+from src.ui.presentation import emphasize_python, emphasize_objective_title, progress_bar, answer_card, screen_identity
 
 
 ROOT = Path(__file__).resolve().parent
@@ -33,19 +31,10 @@ ASSETS = ROOT / "src" / "ui" / "assets"
 PAGES = ("Learning", "My progress", "Agent insights")
 
 
-def apply_theme(authenticated):
+def apply_theme():
+    # Keep one stable style element. Login-only layout is scoped to the login
+    # container in theme.css, rather than hiding sidebar controls globally.
     css = (ASSETS / "theme.css").read_text(encoding="utf-8")
-    if not authenticated:
-        css += """
-        [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
-        [data-testid="collapsedControl"], [data-testid="stSidebarCollapseButton"] {
-            display: none !important;
-        }
-        [data-testid="stMainBlockContainer"], .block-container {
-            max-width: 820px !important;
-            padding-top: 5rem !important;
-        }
-        """
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
@@ -59,24 +48,48 @@ def brand(sidebar=False):
     )
     if not sidebar:
         st.markdown(
-            '<div class="pt-tagline"><strong>Your personalized AI learning companion '
-            '<span class="pt-sparkle" aria-hidden="true">✦</span></strong>'
-            '<p>Lessons and exercises adapt to what you already know.</p></div>',
-            unsafe_allow_html=True,
+            "**Your personalized AI learning companion** :material/smart_toy:\n\n"
+            "Lessons and exercises adapt to what you already know."
         )
 
 
-def reset_scroll(screen):
-    """Reset the main scroll area only on navigation, not feedback reruns."""
-    if st.session_state.get("_last_screen") == screen:
+def reset_scroll(screen, *, open_sidebar=False):
+    """Keep the layout stable and scroll only when the screen identity changes."""
+    slot = st.empty()  # Reserve the same position even on ordinary widget reruns.
+    if st.session_state.get("_last_screen") == screen and not open_sidebar:
         return
     st.session_state["_last_screen"] = screen
-    # Streamlit reruns preserve scrolling; use a same-origin component to reset it.
-    # The browser can block parent access; keep the rest of the interface functional.
-    components.html(f"<!-- navigation reset {uuid4().hex} -->" + """<script>
+    # Only application-authored HTML/JS is passed to the same-origin iframe.
+    # A one-pixel, non-focusable iframe avoids a visible component or scrollbar.
+    html = f"<!-- navigation reset {uuid4().hex} -->" + """
+    <script>
+    let shouldOpenSidebar = OPEN_SIDEBAR;
+    function openSidebarOnDesktop(w, d) {
+      if (!shouldOpenSidebar || !w.matchMedia('(min-width: 769px)').matches) return;
+      const sidebar = d.querySelector('[data-testid="stSidebar"]');
+      if (sidebar && sidebar.getAttribute('aria-expanded') === 'true') {
+        shouldOpenSidebar = false;
+        return;
+      }
+      const controls = d.querySelectorAll(
+        'button[data-testid="stExpandSidebarButton"], ' +
+        '[data-testid="stSidebarCollapsedControl"] button, ' +
+        'button[data-testid="stSidebarCollapsedControl"], ' +
+        '[data-testid="collapsedControl"] button, button[data-testid="collapsedControl"]'
+      );
+      for (const button of controls) {
+        if (button.getClientRects().length && w.getComputedStyle(button).visibility !== 'hidden'
+            && !button.disabled) {
+          shouldOpenSidebar = false;
+          button.click();
+          break;
+        }
+      }
+    }
     function topOfPage() {
       try {
         const w = window.parent, d = w.document;
+        openSidebarOnDesktop(w, d);
         w.scrollTo(0,0);
         for (const selector of ['[data-testid="stMain"]','[data-testid="stAppViewContainer"]','[data-testid="stMainBlockContainer"]','section.main','.main']) {
           d.querySelectorAll(selector).forEach(el => {el.scrollTop=0;});
@@ -87,7 +100,9 @@ def reset_scroll(screen):
     topOfPage();
     requestAnimationFrame(topOfPage);
     setTimeout(topOfPage,100); setTimeout(topOfPage,350); setTimeout(topOfPage,600);
-    </script>""", height=0)
+    </script>"""
+    slot.iframe(html.replace("OPEN_SIDEBAR", "true" if open_sidebar else "false"),
+                width=1, height=1, tab_index=-1, alt="Navigation scroll reset")
 
 
 def select_page(page):
@@ -107,22 +122,20 @@ def navigation(service, token, account, route):
         )
         st.divider()
         st.markdown('<div class="pt-kicker">Navigation</div>', unsafe_allow_html=True)
-        if route == "learning":
-            icons = {"Learning": ":material/menu_book:",
-                     "My progress": ":material/bar_chart:",
-                     "Agent insights": ":material/insights:"}
-            for name in PAGES:
-                st.button(name, key=f"nav_{name}", icon=icons[name],
-                          type="primary" if name == page else "secondary",
-                          use_container_width=True, on_click=select_page, args=(name,))
-        else:
-            st.markdown("**Getting started**")
+        ready = route == "learning"
+        icons = {"Learning": ":material/menu_book:",
+                 "My progress": ":material/bar_chart:",
+                 "Agent insights": ":material/insights:"}
+        for name in PAGES:
+            st.button(name, key=f"nav_{name}", icon=icons[name],
+                      type="primary" if ready and name == page else "secondary",
+                      disabled=not ready, use_container_width=True,
+                      on_click=select_page, args=(name,))
+        if not ready:
             st.caption("Complete the welcome steps and diagnostic to unlock your learning path.")
         st.divider()
-        if st.button("Log out", key="logout", icon=":material/logout:", use_container_width=True):
-            service.logout(token)
-            reset_browser_state()
-            st.rerun()
+        st.button("Log out", key="logout", icon=":material/logout:",
+                  use_container_width=True, on_click=logout_account, args=(service, token))
     return page if route == "learning" else ""
 
 
@@ -142,80 +155,148 @@ def reset_browser_state():
 
 
 def set_token(token):
+    # This runs in a form callback, before the next top-to-bottom render.
     reset_browser_state()
     st.session_state[TOKEN_KEY] = token
-    st.rerun()
+    st.session_state["_open_sidebar_on_auth"] = True
+
+
+def logout_account(service, token):
+    service.logout(token)
+    reset_browser_state()
+
+
+def login_account(service):
+    """Process the submitted values before Streamlit renders either screen."""
+    username = st.session_state.get("login_username", "")
+    password = st.session_state.get("login_password", "")
+    st.session_state.pop("auth_error", None)
+    try:
+        token = service.login(username, password)
+    except AuthenticationError as error:
+        st.session_state["auth_error"] = ("login", str(error))
+        st.session_state["login_password"] = ""
+    else:
+        set_token(token)
+
+
+def signup_account(service):
+    name = st.session_state.get("signup_name", "")
+    username = st.session_state.get("signup_username", "")
+    password = st.session_state.get("signup_password", "")
+    confirmation = st.session_state.get("signup_confirmation", "")
+    st.session_state.pop("auth_error", None)
+    try:
+        if password != confirmation:
+            raise RegistrationError("Passwords do not match.")
+        service.register(username, name, password)
+        token = service.login(username, password)
+    except (AuthenticationError, RegistrationError) as error:
+        st.session_state["auth_error"] = ("signup", str(error))
+        st.session_state["signup_password"] = ""
+        st.session_state["signup_confirmation"] = ""
+    else:
+        set_token(token)
 
 
 def authentication(service):
-    brand()
-    if st.session_state.pop("auth_expired", False):
-        st.warning("Your session is no longer valid. Please log in again.")
-    login, signup = st.tabs(["Log in", "Create account"])
-    with login:
-        st.subheader("Welcome back!")
-        with st.form("login_form", clear_on_submit=True):
-            username = st.text_input("Username", max_chars=32)
-            password = st.text_input("Password", type="password", max_chars=128)
-            submitted = st.form_submit_button("Log in", type="primary", use_container_width=True)
-        if submitted:
-            try:
-                token = service.login(username, password)
-            except AuthenticationError as error:
-                st.error(str(error))
-            else:
-                set_token(token)
-    with signup:
-        st.subheader("Start your learning journey")
-        with st.form("signup_form", clear_on_submit=True):
-            name = st.text_input("First name", max_chars=80)
-            username = st.text_input("Choose a username", max_chars=32)
-            st.caption("3–32 letters, digits or underscores.")
-            password = st.text_input("Create a password", type="password", max_chars=128)
-            confirmation = st.text_input("Confirm password", type="password", max_chars=128)
-            st.caption(f"Use at least {MIN_PASSWORD_LENGTH} characters. Prefer a longer, unique password.")
-            submitted = st.form_submit_button("Create my account", type="primary", use_container_width=True)
-        if submitted:
-            if password != confirmation:
-                st.error("Passwords do not match.")
-            else:
-                try:
-                    service.register(username, name, password)
-                    token = service.login(username, password)
-                except (AuthenticationError, RegistrationError) as error:
-                    st.error(str(error))
-                else:
-                    set_token(token)
-    st.caption("Your learning progress is stored locally.")
+    # Separate the logged-out UI from signed-in content and keep the form
+    # positions stable. Form callbacks perform authentication before rendering.
+    with st.container(key="authentication_view"):
+        brand()
+        notice = st.empty()
+        if st.session_state.pop("auth_expired", False):
+            notice.warning("Your session is no longer valid. Please log in again.")
+        error = st.session_state.pop("auth_error", None)
+        login, signup = st.tabs(["Log in", "Create account"])
+        with login:
+            st.subheader("Welcome back!")
+            with st.form("login_form", clear_on_submit=True):
+                st.text_input("Username", max_chars=32, key="login_username")
+                st.text_input("Password", type="password", max_chars=128, key="login_password")
+                st.form_submit_button("Log in", type="primary", use_container_width=True,
+                                      on_click=login_account, args=(service,))
+            message = st.empty()
+            if error and error[0] == "login":
+                message.error(error[1])
+        with signup:
+            st.subheader("Start your learning journey")
+            with st.form("signup_form", clear_on_submit=True):
+                st.text_input("First name", max_chars=80, key="signup_name")
+                st.text_input("Choose a username", max_chars=32, key="signup_username")
+                st.caption("3–32 letters, digits or underscores.")
+                st.text_input("Create a password", type="password", max_chars=128, key="signup_password")
+                st.text_input("Confirm password", type="password", max_chars=128, key="signup_confirmation")
+                st.caption(f"Use at least {MIN_PASSWORD_LENGTH} characters.")
+                st.form_submit_button("Create my account", type="primary", use_container_width=True,
+                                      on_click=signup_account, args=(service,))
+            message = st.empty()
+            if error and error[0] == "signup":
+                message.error(error[1])
 
 
 def chapter_groups(objectives):
-    for chapter, heading in [("loops", "Chapter 1 — Loops"), ("functions", "Chapter 2 — Functions")]:
-        yield heading, [o for o in objectives if o.chapter.lower() == chapter]
+    for chapter, heading in [("loops", "Chapter 1 — Loops"), ("functions", "Chapter 2 — Functions"), ("conditions", "Chapter 3 — Conditions")]:
+        items = [o for o in objectives if o.chapter.lower() == chapter]
+        if items:
+            yield heading, items
 
 
 def onboarding(service, token, account, objectives):
     st.title(f"Welcome, {account.display_name}!")
-    st.write("Learn Python at your own pace with a personalized learning path.")
-    st.subheader("How it works")
-    st.markdown("""1. **Find your starting point:** answer 16 diagnostic questions.
-2. **Learn:** read a lesson focused on the concepts you need to strengthen.
-3. **Practise:** complete exercises at three difficulty levels and receive feedback.
-4. **Progress:** three consecutive correct practice answers validate each level. Your initial diagnostic may already exempt you from an objective.
+    st.write(
+        "Learn Python at your own pace with an AI tutor "
+        "that adapts to your level."
+    )
 
-Your tutor adapts the learning path as you work. Your progress is saved automatically.""")
+    st.subheader("How it works")
+
+    st.markdown(f"""
+1. **Find your level**
+
+    Answer {len(load_diagnostic_questions())} questions to help your tutor understand what you already know.
+
+2. **Learn what you need**
+
+    Get personalized lessons and skip topics you already mastered in the initial test.
+
+3. **Practise and improve**
+
+    Work through three levels: Beginner, Intermediate and Advanced. Get **3 correct answers in a row** to pass each level.
+
+4. **Move forward**
+
+    Complete all three levels and reach at least **80% mastery** to finish a topic. Your tutor will then guide you to the next one.
+""")
+
+    st.caption("Your progress is automatically saved.")
+
     st.subheader("What you will learn")
-    columns = st.columns(2)
-    for col, (heading, items) in zip(columns, chapter_groups(objectives)):
+
+    groups = list(chapter_groups(objectives))
+    columns = st.columns(len(groups))
+
+    for col, (heading, items) in zip(columns, groups):
         with col:
             st.markdown(f"**{heading}**")
             for i, objective in enumerate(items, 1):
-                st.write(f"{i}. {objective.title}")
-    st.info("The diagnostic is not a graded exam. Answer on your own so the tutor can choose a suitable starting point.")
-    if st.button("Start my diagnostic", type="primary", key=f"onboarding_{account.student_id}"):
+                st.markdown(
+                    f"{i}. {emphasize_objective_title(objective.title)}"
+                )
+
+    st.info(
+        "**Don't worry about making mistakes!** "
+        "This first test is not an exam. Your answers help "
+        "your tutor build the right learning path for you."
+    )
+
+    if st.button(
+        "Start my level test",
+        type="primary",
+        key=f"onboarding_{account.student_id}"
+    ):
         service.complete_onboarding(token)
         st.rerun()
-
 
 def diagnostic(service, token, account):
     st.title("Initial diagnostic")
@@ -275,7 +356,7 @@ def diagnostic_summary(profile, objectives):
         cols[1].metric("Initial score", f"{correct / total:.0%}")
         show_bar("Overall diagnostic score", correct / total)
     st.markdown('<div class="pt-legend"><span><i class="pt-dot" style="background:#25834D"></i>Strong: 80–100%</span><span><i class="pt-dot" style="background:#B87518"></i>Developing: 40–79%</span><span><i class="pt-dot" style="background:#C44747"></i>Needs practice: below 40%</span></div>', unsafe_allow_html=True)
-    for col, (heading, items) in zip(st.columns(2), chapter_groups(objectives)):
+    for col, (heading, items) in zip(st.columns(len(list(chapter_groups(objectives)))), chapter_groups(objectives)):
         with col:
             bars = ''.join(progress_bar(o.title, getattr(profile.mastery.get(o.id), 'diagnostic_score', None)) for o in items)
             st.markdown(f'<div class="pt-card"><h3>{escape(heading)}</h3>{bars}</div>', unsafe_allow_html=True)
@@ -283,7 +364,7 @@ def diagnostic_summary(profile, objectives):
 
 
 def exercise_panel(exercise):
-    st.subheader(f"Practice — Level {exercise.difficulty}")
+    st.subheader("Concept check — no level credit" if exercise.confirmation else f"Practice — Level {exercise.difficulty}")
     show_question(exercise.question)
     if exercise.code_snippet:
         st.code(exercise.code_snippet, language="python")
@@ -306,9 +387,11 @@ def learning(service, token, state, objectives):
         st.divider()
     if display_id:
         if display_id.startswith("LOOPS_"):
-            st.caption("Chapter 1 — Loops")
+            st.markdown("### :green[Chapter 1 — Loops]")
         elif display_id.startswith("FUNC_"):
-            st.caption("Chapter 2 — Functions")
+            st.markdown("### :green[Chapter 2 — Functions]")
+        elif display_id.startswith("COND_"):
+            st.markdown("### :green[Chapter 3 — Conditions]")
         st.header(titles.get(display_id, display_id))
         progress_levels(profile, display_id)
     if explanation is not None and explanation.objective_id == display_id:
@@ -319,23 +402,44 @@ def learning(service, token, state, objectives):
                     st.write(source)
     if showing_feedback:
         exercise_panel(exercise)
-        if assessment.score == 1.0:
-            st.success(assessment.feedback)
-            st.markdown(answer_card("Your answer", assessment.student_answer, True), unsafe_allow_html=True)
-        else:
-            if assessment.score > 0:
-                st.warning(assessment.feedback)
-            else:
-                st.error(assessment.feedback)
+        if assessment.needs_confirmation:
+            st.warning("**Assessment needs confirmation**\n\n" + assessment.feedback)
+            if assessment.verification_status == "disputed":
+                st.caption(f"Provisional estimate: {assessment.score:.0%} — not counted towards mastery.")
             left, right = st.columns(2)
             with left:
-                st.markdown(answer_card("Your answer", assessment.student_answer, False), unsafe_allow_html=True)
+                st.markdown(answer_card("Your answer", assessment.student_answer, False, partial=True), unsafe_allow_html=True)
             with right:
-                st.markdown(answer_card("Correct answer", exercise.expected_answer, True), unsafe_allow_html=True)
+                st.markdown(answer_card("Reference answer", exercise.expected_answer, True), unsafe_allow_html=True)
+        elif assessment.score == 1.0:
+            st.success(f"**Correct — {assessment.score:.0%}**\n\n{assessment.feedback}")
+            st.markdown(answer_card("Your answer", assessment.student_answer, True), unsafe_allow_html=True)
+        else:
+            partial = assessment.score > 0
+            if partial:
+                st.warning(f"**Partially correct — {assessment.score:.0%}**\n\n{assessment.feedback}")
+            else:
+                st.error(f"**Not quite — {assessment.score:.0%}**\n\n{assessment.feedback}")
+            left, right = st.columns(2)
+            with left:
+                st.markdown(answer_card("Your answer", assessment.student_answer, False, partial=partial), unsafe_allow_html=True)
+            with right:
+                st.markdown(answer_card("Reference answer", exercise.expected_answer, True), unsafe_allow_html=True)
+        if exercise.confirmation:
+            st.info("This concept check does not add a full-credit answer to your level. "
+                    + ("Your practice streak is preserved." if assessment.is_correct else "Your practice streak was reset; mastery is unchanged."))
+        elif assessment.minor_error_only:
+            st.info("Minor precision error: your practice streak is preserved, without adding a full-credit answer.")
         if completed:
             st.success("Congratulations! You have completed the learning path.")
         elif profile.current_objective != exercise.objective_id:
             st.info(f"Next lesson: {titles.get(profile.current_objective, profile.current_objective)}")
+    elif status == "awaiting_answer" and exercise is not None and exercise.exercise_type == "open_question":
+        st.info("This exercise was created by an earlier version. Replace it with a new output-based exercise at the same level. Your mastery and practice streak will not change.")
+        if st.button("Replace this exercise", type="primary", key=f"replace_{exercise.exercise_id}"):
+            with st.spinner("Preparing your new exercise..."):
+                service.replace_open_exercise(token, exercise.exercise_id)
+            st.rerun()
     elif status == "awaiting_answer" and exercise is not None:
         exercise_panel(exercise)
         key = f"answer_{profile.student_id}_{exercise.exercise_id}"
@@ -346,7 +450,7 @@ def learning(service, token, state, objectives):
                 answer = st.radio("Your answer", ["True", "False"], index=None, key=key)
             else:
                 answer = st.text_area("Your answer", key=key,
-                                      help="For output on multiple lines, enter each line separately.")
+                                      help="Enter the exact output. If there are multiple printed lines, enter each on a separate line. Lists may include spaces after commas.")
             submitted = st.form_submit_button("Submit answer", type="primary")
         if submitted:
             if not answer or not answer.strip():
@@ -362,7 +466,8 @@ def learning(service, token, state, objectives):
     if status == "ready_to_learn":
         if not showing_feedback and explanation is None:
             st.info("Your next lesson is ready to be personalized.")
-        if st.button("Next exercise" if showing_feedback else "Start learning", type="primary", key=f"prepare_{profile.student_id}"):
+        label = "Check my understanding" if profile.pending_confirmation_focus else "Next exercise" if showing_feedback else "Start learning"
+        if st.button(label, type="primary", key=f"prepare_{profile.student_id}"):
             with st.spinner("Preparing your next activity..."):
                 service.prepare_activity(token)
             st.rerun()
@@ -398,7 +503,7 @@ def my_progress(state, objectives):
         st.caption("An objective is acquired when its diagnostic or practice validation is complete. Mastery alone is not enough.")
     st.subheader("Mastery by lesson")
     st.markdown('<div class="pt-legend"><span><i class="pt-dot" style="background:#3776AB"></i>Initial diagnostic</span><span><i class="pt-dot" style="background:#287A60"></i>Current mastery</span></div>', unsafe_allow_html=True)
-    for col, (heading, items) in zip(st.columns(2), chapter_groups(objectives)):
+    for col, (heading, items) in zip(st.columns(len(list(chapter_groups(objectives)))), chapter_groups(objectives)):
         with col:
             parts = []
             for o in items:
@@ -431,7 +536,7 @@ def insights(state):
 def main():
     st.set_page_config(page_title="Python Tutor", page_icon="🐍", layout="wide", initial_sidebar_state="expanded")
     token = st.session_state.get(TOKEN_KEY)
-    apply_theme(bool(token))
+    apply_theme()
     service = AuthService(AUTH_DB, SessionService(SessionRepository(LEARNER_DB)))
     if not token:
         reset_scroll(screen_identity("authentication"))
@@ -443,18 +548,20 @@ def main():
         route = route_for(account, state)
         objectives = load_learning_objectives()
         page = navigation(service, token, account, route)
-        reset_scroll(screen_identity(route, page, state))
-        if route == "onboarding":
-            onboarding(service, token, account, objectives)
-        elif route == "diagnostic":
-            diagnostic(service, token, account)
-        else:
-            if page == "Learning":
-                learning(service, token, state, objectives)
-            elif page == "My progress":
-                my_progress(state, objectives)
+        reset_scroll(screen_identity(route, page, state),
+                     open_sidebar=st.session_state.pop("_open_sidebar_on_auth", False))
+        with st.container(key="signed_in_view"):
+            if route == "onboarding":
+                onboarding(service, token, account, objectives)
+            elif route == "diagnostic":
+                diagnostic(service, token, account)
             else:
-                insights(state)
+                if page == "Learning":
+                    learning(service, token, state, objectives)
+                elif page == "My progress":
+                    my_progress(state, objectives)
+                else:
+                    insights(state)
     except AuthenticationError:
         reset_browser_state()
         st.session_state["auth_expired"] = True

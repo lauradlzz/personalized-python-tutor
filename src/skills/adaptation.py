@@ -72,7 +72,7 @@ def next_unvalidated_level(record: MasteryRecord | None) -> int:
     return MAX_DIFFICULTY
 
 
-def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, targeted_focus: str | None = None) -> tuple[LearnerProfile, AdaptationResult]:
+def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, targeted_focus: str | None = None, confirmation: bool = False) -> tuple[LearnerProfile, AdaptationResult]:
     objective_id = profile.current_objective
     if objective_id is None or assessment.objective_id != objective_id:
         raise ValueError("The assessment does not match the current learning objective.")
@@ -83,18 +83,48 @@ def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, tar
     if record is None:
         record = MasteryRecord(progression_version=2)
         updated_profile.mastery[objective_id] = record
+    # Disputed model grades are feedback only. A supplementary closed question
+    # can check the concept but cannot substitute for an advanced open answer.
+    if assessment.needs_confirmation or confirmation:
+        previous_mastery = record.score
+        if assessment.needs_confirmation:
+            updated_profile.pending_confirmation_focus = targeted_focus if targeted_focus in objective.common_mistakes else None
+            reason = ("Assessment uncertain; mastery and practice streak preserved. "
+                      "A concept check will follow." if updated_profile.pending_confirmation_focus else
+                      "Assessment uncertain; mastery and practice streak preserved. Try a fresh exercise.")
+        else:
+            if assessment.evaluation_method != "deterministic" or assessment.needs_confirmation:
+                raise ValueError("A confirmation requires a deterministic assessment.")
+            updated_profile.pending_confirmation_focus = None
+            if assessment.is_correct:
+                reason = "Concept check passed. Your practice streak is preserved; continue at this level."
+            else:
+                record.consecutive_correct = 0
+                progress = record.practice_by_level.get(previous_difficulty)
+                if progress is not None:
+                    progress.consecutive_correct = 0
+                update_misconceptions(record, assessment, set(objective.common_mistakes), targeted_focus)
+                reason = "Concept check needs practice. The current streak was reset; mastery is unchanged."
+        updated_profile.updated_at = datetime.now(timezone.utc)
+        return updated_profile, AdaptationResult(objective_id=objective_id,
+            previous_mastery=previous_mastery, updated_mastery=previous_mastery,
+            previous_difficulty=previous_difficulty, updated_difficulty=previous_difficulty,
+            next_action="practice", next_objective=objective_id,
+            targeted_misconceptions=[], reason=reason)
+
     # Legacy scores and totals remain unchanged, but never count as new practice.
     record.progression_version = 2
     previous_mastery = record.score
     record.score = update_mastery(previous_mastery, assessment.score)
-    correct = assessment.score == 1.0
+    correct = assessment.is_correct
+    preserve_streak = assessment.minor_error_only and assessment.verification_status == "agreed" and assessment.score == .9 and not assessment.misconceptions
 
     # Existing cumulative counters are maintained for generators and dashboards.
     record.attempts += 1
     if correct:
         record.correct_answers += 1
         record.consecutive_correct += 1
-    else:
+    elif not preserve_streak:
         record.consecutive_correct = 0
 
     progress = record.practice_by_level.setdefault(previous_difficulty, PracticeLevelRecord())
@@ -102,10 +132,10 @@ def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, tar
     if correct:
         progress.correct_answers += 1
         progress.consecutive_correct += 1
-    else:
+    elif not preserve_streak:
         progress.consecutive_correct = 0
 
-    current_mistakes = update_misconceptions(
+    current_mistakes = [] if preserve_streak else update_misconceptions(
         record, assessment, set(objective.common_mistakes), targeted_focus
     )
     repeated = [mistake for mistake in current_mistakes
@@ -113,7 +143,7 @@ def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, tar
 
     # A level is validated only after 3 full-credit consecutive practice answers.
     # At the final level, also require the mastery threshold.
-    if progress.consecutive_correct >= PRACTICE_CORRECT_REQUIRED:
+    if correct and progress.consecutive_correct >= PRACTICE_CORRECT_REQUIRED:
         if previous_difficulty < MAX_DIFFICULTY or record.score >= MASTERY_THRESHOLD:
             progress.validated = True
 
@@ -144,6 +174,8 @@ def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, tar
             reason = f"Level {previous_difficulty} validated after {PRACTICE_CORRECT_REQUIRED} consecutive correct practice answers."
         elif next_difficulty < previous_difficulty:
             reason = "An earlier level has no recorded validation; continue at the first unvalidated level."
+        elif preserve_streak:
+            reason = "Minor precision error: practice streak preserved, without adding a full-credit success."
         elif not correct:
             reason = "The current practice streak has been reset. Continue at this level."
         elif previous_difficulty == MAX_DIFFICULTY and progress.consecutive_correct >= PRACTICE_CORRECT_REQUIRED:
@@ -151,6 +183,7 @@ def adapt_learning(profile: LearnerProfile, assessment: AssessmentResult, *, tar
         else:
             reason = f"Practice streak: {progress.consecutive_correct}/{PRACTICE_CORRECT_REQUIRED}. Continue at this level."
 
+    updated_profile.pending_confirmation_focus = None
     updated_profile.current_objective = next_objective
     updated_profile.current_difficulty = next_difficulty
     updated_profile.updated_at = datetime.now(timezone.utc)

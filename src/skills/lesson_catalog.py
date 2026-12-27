@@ -131,3 +131,23 @@ LESSONS = {
                 "The local assignment changes the value returned by update, but the global count stays 3."),
         }),
 }
+
+# Chapter 3 — Conditional statements. The catalog matches the supplementary data.
+LESSONS.update({
+    'COND_01': Lesson('Comparisons evaluate to True or False. == tests equality, != inequality, and <, <=, >, >= compare values.', 'Use == for equality, not assignment. Check whether a boundary is included.', {
+        'comparison_equality': FocusCard('== checks whether two values are equal; != checks whether they differ.', 'a = 4\nb = 4\nprint(a == b)\nprint(a != b)', 'True\nFalse', 'Both values are 4, so equality is true and inequality is false.'),
+        'comparison_boundary': FocusCard('<= and >= include equality; < and > do not.', 'score = 10\nprint(score < 10)\nprint(score <= 10)', 'False\nTrue', 'At the boundary, strict less-than is false while less-than-or-equal is true.'),
+    }),
+    'COND_02': Lesson('An if statement executes its indented body when the condition is true. An optional else branch runs when the condition is false.', 'Trace the condition, then the matching indented block and the statements after it.', {
+        'if_indentation': FocusCard('A dedented statement after an if block runs whether or not its condition is true.', 'total = 5\nif total > 10:\n    total += 4\ntotal += 2\nprint(total)', '7', 'The condition is false, so only the unindented addition of two runs.'),
+        'if_else_exclusive': FocusCard('In an if/else pair exactly one branch runs.', 'x = 3\nif x > 2:\n    print(10)\nelse:\n    print(20)', '10', 'The condition is true, so the else branch is skipped.'),
+    }),
+    'COND_03': Lesson('An if/elif/else chain checks conditions in order and executes only the first matching branch. else is optional.', 'Order conditions deliberately. Place the fallback in else when no preceding condition matches.', {
+        'elif_order': FocusCard('When several conditions are true, only the first true branch in an if/elif chain executes.', 'score = 18\nif score >= 15:\n    print(3)\nelif score >= 10:\n    print(2)\nelse:\n    print(1)', '3', 'Both comparisons would be true, but the first branch wins.'),
+        'elif_fallback': FocusCard('else runs only when all preceding conditions in the chain are false.', 'x = 9\nif x == 1:\n    print(10)\nelif x == 2:\n    print(20)\nelse:\n    print(30)', '30', 'Neither equality test succeeds, so the fallback executes.'),
+    }),
+    'COND_04': Lesson('and requires both Boolean operands to be true; or requires at least one; not reverses truth. Parentheses make grouping explicit.', 'Evaluate each comparison, then combine the Boolean results. Use parentheses for clarity.', {
+        'boolean_and_or': FocusCard('For Boolean conditions, and is true only when both are true, whereas or is true when at least one is true.', 'x = 4\nprint((x > 0) and (x > 10))\nprint((x > 0) or (x > 10))', 'False\nTrue', 'Only the first comparison is true. The conjunction is false and the disjunction is true.'),
+        'boolean_not': FocusCard('not negates a Boolean condition.', 'x = 5\nprint(not (x == 5))\nprint(not (x > 10))', 'False\nTrue', 'The first comparison is true and the second is false. not reverses each.'),
+    }),
+})

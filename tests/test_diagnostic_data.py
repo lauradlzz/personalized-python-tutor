@@ -38,7 +38,7 @@ print(questions[0].model_dump_json(indent=4))
 
 
 # Basic tests
-assert len(questions) == 16
+assert len(questions) == 2*len(load_learning_objectives())
 
 for objective in load_learning_objectives():
     assert len(

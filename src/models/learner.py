@@ -57,5 +57,7 @@ class LearnerProfile(BaseModel):
     current_objective: str | None = None
     current_difficulty: int = Field(default=1, ge=1, le=3)
     diagnostic_completed: bool = False
+    # Persist across browser reload/logout; objective is the current objective.
+    pending_confirmation_focus: str | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

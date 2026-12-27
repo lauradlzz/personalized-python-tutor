@@ -18,6 +18,10 @@ def load_learning_objectives() -> list[LearningObjective]:
     with open(file_path, "r", encoding="utf-8") as file:
         data = json.load(file)
 
+    extra = DATA_DIR / "conditions_objectives.json"
+    if extra.exists():
+        data += json.loads(extra.read_text(encoding="utf-8"))
+
     objectives = [
         LearningObjective.model_validate(item)
         for item in data
@@ -79,6 +83,10 @@ def load_diagnostic_questions() -> list[Exercise]:
 
     with open(file_path, "r", encoding="utf-8") as file:
         data = json.load(file)
+
+    extra = DATA_DIR / "conditions_diagnostic.json"
+    if extra.exists():
+        data += json.loads(extra.read_text(encoding="utf-8"))
 
     questions = [
         Exercise.model_validate(item)

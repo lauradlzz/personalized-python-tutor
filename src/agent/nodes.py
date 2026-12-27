@@ -7,6 +7,7 @@ from src.skills.diagnostic import run_diagnostic
 from src.skills.adaptation import adapt_learning
 from src.skills.misconceptions import get_assessed_focus
 from src.generators.history import record_delivery, get_history
+from src.generators.confirmation import generate_confirmation
 from src.guardrails.recovery import (
     safe_generate_explanation, safe_generate_exercise, safe_assess_answer,
 )
@@ -55,8 +56,17 @@ def practise_node(state: AgentState) -> dict:
     lesson_text = ""
     if explanation is not None and explanation.objective_id == profile.current_objective:
         lesson_text = explanation.explanation
-    exercise, recovery = safe_generate_exercise(profile, previous_question=previous_question,
-                                                 lesson_text=lesson_text, previous_code=previous_code)
+    check_args = dict(previous_question=previous_question, lesson_text=lesson_text, previous_code=previous_code)
+    if profile.pending_confirmation_focus:
+        try:
+            exercise, recovery = generate_confirmation(profile, **check_args)
+        except (ValueError, RuntimeError) as error:
+            # Finite template pool: never repeat an old question just to force a check.
+            profile.pending_confirmation_focus = None
+            exercise, recovery = safe_generate_exercise(profile, **check_args)
+            recovery["confirmation_skipped"] = str(error)
+    else:
+        exercise, recovery = safe_generate_exercise(profile, **check_args)
     if recovery["fallback_used"]:
         print("Guardrail: using fallback exercise.")
         if recovery.get("reason"):
@@ -81,12 +91,17 @@ def assess_node(state: AgentState) -> dict:
         raise ValueError("No active exercise.")
     if student_answer is None:
         raise ValueError("No student answer provided.")
-    assessment = safe_assess_answer(state["profile"], exercise, student_answer)
+    assessment = safe_assess_answer(state["profile"], exercise, student_answer, audited=True)
     return {"assessment": assessment, "status": "assessed",
             "trace": add_trace(state, "assess", start, {
                 "exercise_id": assessment.exercise_id, "objective": assessment.objective_id,
                 "score": assessment.score, "method": assessment.evaluation_method,
-                "misconceptions": assessment.misconceptions})}
+                "misconceptions": assessment.misconceptions,
+                "verification_status": assessment.verification_status,
+                "verifier_verdict": assessment.verifier_verdict, "baseline_score": assessment.baseline_score,
+                "assessment_model": assessment.assessment_model,
+                "confirmation": exercise.confirmation,
+                "provisional": assessment.needs_confirmation})}
 
 
 def adapt_node(state: AgentState) -> dict:
@@ -98,7 +113,9 @@ def adapt_node(state: AgentState) -> dict:
     focus = get_assessed_focus(state.get("trace", []), assessment)
     previous_record = state["profile"].mastery.get(assessment.objective_id)
     before = dict(previous_record.planning_misconceptions) if previous_record else {}
-    profile, decision = adapt_learning(state["profile"], assessment, targeted_focus=focus)
+    exercise = state.get("exercise")
+    confirmation = bool(exercise and exercise.confirmation)
+    profile, decision = adapt_learning(state["profile"], assessment, targeted_focus=focus, confirmation=confirmation)
     record = profile.mastery[assessment.objective_id]
     after = dict(record.planning_misconceptions)
     status = "completed" if decision.next_action == "completed" else "ready_to_learn"

@@ -1,0 +1,162 @@
+[
+  {
+    "exercise_id": "DIAG_COND_01",
+    "objective_id": "COND_01",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "Which operator tests equality in Python?",
+    "code_snippet": null,
+    "options": [
+      "=",
+      "!=",
+      "=="
+    ],
+    "expected_answer": "==",
+    "explanation": "== tests equality, while = assigns a value.",
+    "misconceptions": {
+      "=": "comparison_equality",
+      "!=": "comparison_equality"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_02",
+    "objective_id": "COND_01",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "What is the output?",
+    "code_snippet": "print(7 <= 7)",
+    "options": [
+      "7",
+      "True",
+      "False"
+    ],
+    "expected_answer": "True",
+    "explanation": "The <= operator includes the equality case.",
+    "misconceptions": {
+      "7": "comparison_boundary",
+      "False": "comparison_boundary"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_03",
+    "objective_id": "COND_02",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "What is the output?",
+    "code_snippet": "x = 2\nif x > 5:\n    x += 3\nx += 1\nprint(x)",
+    "options": [
+      "3",
+      "2",
+      "6"
+    ],
+    "expected_answer": "3",
+    "explanation": "The condition is false, but the unindented addition runs.",
+    "misconceptions": {
+      "2": "if_indentation",
+      "6": "if_indentation"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_04",
+    "objective_id": "COND_02",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "Which branch runs when an if condition is false and an else exists?",
+    "code_snippet": null,
+    "options": [
+      "Both branches",
+      "Only if",
+      "Only else"
+    ],
+    "expected_answer": "Only else",
+    "explanation": "An if/else pair executes exactly one branch.",
+    "misconceptions": {
+      "Both branches": "if_else_exclusive",
+      "Only if": "if_else_exclusive"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_05",
+    "objective_id": "COND_03",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "What is the output?",
+    "code_snippet": "x = 8\nif x > 5:\n    print(1)\nelif x > 3:\n    print(2)\nelse:\n    print(3)",
+    "options": [
+      "3",
+      "1",
+      "2"
+    ],
+    "expected_answer": "1",
+    "explanation": "Only the first true branch runs.",
+    "misconceptions": {
+      "3": "elif_order",
+      "2": "elif_order"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_06",
+    "objective_id": "COND_03",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "What is the output?",
+    "code_snippet": "x = 0\nif x == 1:\n    print(10)\nelif x == 2:\n    print(20)\nelse:\n    print(30)",
+    "options": [
+      "10",
+      "20",
+      "30"
+    ],
+    "expected_answer": "30",
+    "explanation": "Neither comparison is true, so else runs.",
+    "misconceptions": {
+      "10": "elif_fallback",
+      "20": "elif_fallback"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_07",
+    "objective_id": "COND_04",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "Which statement describes and?",
+    "code_snippet": null,
+    "options": [
+      "At least one condition must be true",
+      "Both conditions must be false",
+      "Both Boolean conditions must be true"
+    ],
+    "expected_answer": "Both Boolean conditions must be true",
+    "explanation": "and is true only when both Boolean conditions are true.",
+    "misconceptions": {
+      "At least one condition must be true": "boolean_and_or",
+      "Both conditions must be false": "boolean_and_or"
+    }
+  },
+  {
+    "exercise_id": "DIAG_COND_08",
+    "objective_id": "COND_04",
+    "difficulty": 1,
+    "exercise_type": "mcq",
+    "confirmation": false,
+    "question": "What is the output?",
+    "code_snippet": "print(not (3 > 5))",
+    "options": [
+      "3",
+      "True",
+      "False"
+    ],
+    "expected_answer": "True",
+    "explanation": "3 > 5 is false, and not reverses it.",
+    "misconceptions": {
+      "3": "boolean_not",
+      "False": "boolean_not"
+    }
+  }
+]

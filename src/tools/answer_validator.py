@@ -15,15 +15,72 @@ def normalize_answer(
         return normalized.casefold()
 
     if exercise_type in ("code_output", "mcq"):
-
-        # Normalize whitespace in integer lists only
-        if re.fullmatch(
-            r"\[\s*(?:-?\d+(?:\s*,\s*-?\d+)*)?\s*\]",
-            normalized
-        ):
-            return re.sub(r"\s+", "", normalized)
+        # Preserve line order and list structure; ignore spaces only inside
+        # integer-list literals. Do not equate distinct strings or numbers.
+        def normalize_line(line):
+            value = line.strip()
+            if re.fullmatch(r"\[\s*(?:-?\d+(?:\s*,\s*-?\d+)*)?\s*\]", value):
+                return re.sub(r"\s+", "", value)
+            if re.fullmatch(r"-?\d+|True|False|None|[A-Za-z]+Error", value):
+                return value
+            return line
+        return "\n".join(normalize_line(line) for line in normalized.splitlines())
 
     return normalized
+
+
+# Multiple printed lines may be entered on one line when each line is an
+# unambiguous scalar or a complete integer-list literal. Never flatten arbitrary
+# strings, treat a list as several printed values, or guess missing delimiters.
+_SCALAR_OUTPUT = re.compile(r"-?[0-9]+|True|False|None")
+_INTEGER_LIST_OUTPUT = re.compile(r"\[(?:-?[0-9]+(?:,-?[0-9]+)*)?\]")
+
+
+def _line_pattern(line: str) -> str | None:
+    if _SCALAR_OUTPUT.fullmatch(line):
+        return re.escape(line)
+    if _INTEGER_LIST_OUTPUT.fullmatch(line):
+        # The reference was normalized already; allow horizontal spaces inside
+        # brackets, but do not change the order or number of elements.
+        values = line[1:-1]
+        if not values:
+            return r"\[[ \t]*\]"
+        return (r"\[[ \t]*"
+                + r"[ \t]*,[ \t]*".join(re.escape(value) for value in values.split(","))
+                + r"[ \t]*\]")
+    return None
+
+
+def _matches_known_answer(answer: str, expected: str, exercise_type: str) -> bool:
+    """Compare normalized answers, with a restricted code-output shorthand."""
+    if answer == expected:
+        return True
+    if exercise_type != "code_output":
+        return False
+
+    lines = expected.split("\n")
+    if len(lines) < 2:
+        # Keep a genuinely single-line output distinct from multiline output.
+        return False
+    patterns = [_line_pattern(line) for line in lines]
+    if any(pattern is None for pattern in patterns):
+        return False
+    return re.fullmatch(r"[ \t\r\n]+".join(patterns), answer) is not None
+
+
+def _format_explanation(exercise: Exercise) -> str:
+    """Keep multiline trusted output visible as code rather than soft breaks."""
+    explanation = exercise.explanation
+    if exercise.exercise_type != "code_output":
+        return explanation
+    output = exercise.expected_answer
+    prefix = f"Output:\n{output}"
+    if "\n" in output and "```" not in output and (
+        explanation == prefix or explanation.startswith(prefix + "\n\n")
+    ):
+        suffix = explanation[len(prefix):]
+        return f"Output:\n\n```text\n{output}\n```{suffix}"
+    return explanation
 
 
 def assess_deterministic_answer(
@@ -80,9 +137,10 @@ def assess_deterministic_answer(
 
     # 4. Compare the normalized answers
 
-    is_correct = (
-        normalized_answer == normalized_expected_answer
+    is_correct = _matches_known_answer(
+        normalized_answer, normalized_expected_answer, exercise.exercise_type
     )
+    accepted_shorthand = is_correct and normalized_answer != normalized_expected_answer
 
     score = 1.0 if is_correct else 0.0
 
@@ -101,7 +159,9 @@ def assess_deterministic_answer(
                 exercise.exercise_type
             )
 
-            if normalized_answer == normalized_wrong_answer:
+            if _matches_known_answer(
+                normalized_answer, normalized_wrong_answer, exercise.exercise_type
+            ):
 
                 misconceptions.append(mistake_id)
 
@@ -111,17 +171,16 @@ def assess_deterministic_answer(
 
     # 6. Generate feedback
 
-    if is_correct:
-
+    explanation = _format_explanation(exercise)
+    if accepted_shorthand:
         feedback = (
-            f"Correct! {exercise.explanation}"
+            "Correct! The values are in the right order. "
+            "Python displays them on separate lines.\n\n" + explanation
         )
-
+    elif is_correct:
+        feedback = f"Correct! {explanation}"
     else:
-
-        feedback = (
-            f"Incorrect. {exercise.explanation}"
-        )
+        feedback = f"Incorrect. {explanation}"
 
     # 7. Return the assessment
 

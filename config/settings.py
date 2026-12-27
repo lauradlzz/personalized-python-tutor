@@ -8,6 +8,8 @@ load_dotenv()
 
 # LLM configuration
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:1.7b")
+# Production open-answer grading and independent verifier. Benchmarks still use LLM_MODEL.
+LLM_ASSESSMENT_MODEL = os.getenv("LLM_ASSESSMENT_MODEL", "qwen3.5:4b")
 LLM_BASE_URL = os.getenv(
     "LLM_BASE_URL", "http://localhost:11434"
 )

@@ -1,5 +1,6 @@
 from src.models.learner import LearnerProfile
 from src.skills.diagnostic import run_diagnostic
+from src.tools.data_loader import load_diagnostic_questions
 
 
 # Create a learner
@@ -26,6 +27,9 @@ answers = {
     "DIAG_15": "It raises a NameError",
     "DIAG_16": "5"
 }
+
+for q in load_diagnostic_questions():
+    answers.setdefault(q.exercise_id, q.expected_answer)
 
 # Run diagnostic
 student, assessments = run_diagnostic(
@@ -81,7 +85,7 @@ print(f"Diagnostic completed: {student.diagnostic_completed}")
 
 
 # Verify expected results
-assert len(assessments) == 16
+assert len(assessments) == len(load_diagnostic_questions())
 
 assert student.level == "intermediate"
 

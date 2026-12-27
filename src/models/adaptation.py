@@ -15,7 +15,7 @@ class AdaptationResult(BaseModel):
         le=1
     )
 
-    updated_mastery: float = Field(ge=0, le=1)
+    updated_mastery: float | None = Field(ge=0, le=1)
 
     previous_difficulty: int = Field(ge=1, le=3)
 

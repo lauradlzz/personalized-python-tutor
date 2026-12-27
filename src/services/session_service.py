@@ -16,7 +16,7 @@ from src.guardrails.recovery import (
     AssessmentUnavailableError
 )
 
-from src.skills.adaptation import is_objective_mastered
+from src.skills.adaptation import is_objective_mastered, select_next_objective, next_unvalidated_level
 from src.tools.data_loader import load_learning_objectives
 
 
@@ -66,6 +66,22 @@ class SessionService:
         if state is None:
             raise ValueError("Learning session not found.")
 
+        # A previously completed learner can resume when a new chapter is added.
+        # Do not erase their diagnostic, mastery, history or account.
+        profile = state["profile"]
+        if state["status"] == "completed" and profile.diagnostic_completed:
+            objective = select_next_objective(profile)
+            if objective and objective.startswith("COND_"):
+                profile.current_objective = objective
+                profile.current_difficulty = next_unvalidated_level(profile.mastery.get(objective))
+                profile.pending_confirmation_focus = None
+                profile.updated_at = datetime.now(timezone.utc)
+                state.update(status="ready_to_learn", explanation=None, exercise=None,
+                             student_answer=None, assessment=None, adaptation=None)
+                state["trace"] = [*state.get("trace", []), {"node":"curriculum_extension",
+                    "duration":0.0, "timestamp":datetime.now(timezone.utc).isoformat(),
+                    "details":{"objective":objective,"diagnostic_preserved":True}}]
+                self.repository.save_session(state)
         return state
 
     def list_sessions(self) -> list[dict]:
@@ -190,6 +206,23 @@ class SessionService:
             "prepare"
         )
 
+    def replace_open_exercise(self, student_id: str, exercise_id: str) -> AgentState:
+        """Replace a persisted, unanswered legacy open exercise without grading it."""
+        state = self.get_session(student_id)
+        exercise = state.get("exercise")
+        if (state["status"] != "awaiting_answer" or exercise is None
+                or exercise.exercise_id != exercise_id or exercise.exercise_type != "open_question"):
+            raise ValueError("No matching legacy open exercise to replace.")
+        # Work on a copy. Do not mark the old response as incorrect or change mastery.
+        from src.agent.nodes import practise_node
+        working = deepcopy(state)
+        working["profile"].pending_confirmation_focus = None
+        working.update(practise_node(working))
+        if working["exercise"].exercise_type == "open_question":
+            raise RuntimeError("Replacement must be deterministically assessable.")
+        self.repository.save_session(working)
+        return working
+
     def submit_answer(
         self,
         student_id: str,
@@ -281,6 +314,8 @@ class SessionService:
             event
             for event in state.get("trace", [])
             if event["node"] == "assess"
+            and not event["details"].get("provisional", False)
+            and not event["details"].get("confirmation", False)
         ]
 
         correct_exercises = sum(

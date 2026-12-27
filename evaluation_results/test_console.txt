@@ -1,0 +1,94 @@
+P01  placement expected={'objective': 'LOOPS_01', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P02  placement expected={'objective': 'LOOPS_02', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P03  placement expected={'objective': 'LOOPS_03', 'level': 1, 'action': 'start'} adaptive=PASS fixed=DIFF
+P04  placement expected={'objective': 'LOOPS_04', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P05  placement expected={'objective': 'FUNC_01', 'level': 1, 'action': 'start'} adaptive=PASS fixed=DIFF
+P06  placement expected={'objective': 'FUNC_02', 'level': 1, 'action': 'start'} adaptive=PASS fixed=DIFF
+P07  placement expected={'objective': 'FUNC_03', 'level': 1, 'action': 'start'} adaptive=PASS fixed=DIFF
+P08  placement expected={'objective': 'FUNC_04', 'level': 1, 'action': 'start'} adaptive=PASS fixed=DIFF
+P09  placement expected={'objective': 'COND_01', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P10  placement expected={'objective': 'COND_02', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P11  placement expected={'objective': 'COND_03', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P12  placement expected={'objective': 'COND_04', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P13  placement expected={'objective': 'LOOPS_01', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P14  placement expected={'objective': 'LOOPS_03', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P15  placement expected={'objective': 'LOOPS_03', 'level': 1, 'action': 'start'} adaptive=PASS fixed=PASS
+P16  placement expected={'objective': None, 'level': None, 'action': 'completed'} adaptive=PASS fixed=PASS
+R01  practice  expected={'objective': 'LOOPS_01', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R02  practice  expected={'objective': 'LOOPS_02', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R03  practice  expected={'objective': 'LOOPS_03', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R04  practice  expected={'objective': 'LOOPS_04', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R05  practice  expected={'objective': 'FUNC_01', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R06  practice  expected={'objective': 'FUNC_02', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R07  practice  expected={'objective': 'FUNC_03', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R08  practice  expected={'objective': 'FUNC_04', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R09  practice  expected={'objective': 'COND_01', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R10  practice  expected={'objective': 'COND_02', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R11  practice  expected={'objective': 'COND_03', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+R12  practice  expected={'objective': 'COND_04', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+S01  practice  expected={'objective': 'LOOPS_01', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=PASS
+S02  practice  expected={'objective': 'LOOPS_02', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=PASS
+S03  practice  expected={'objective': None, 'level': None, 'action': 'completed'} adaptive=PASS fixed=PASS
+S04  practice  expected={'objective': 'LOOPS_04', 'level': 3, 'action': 'practice'} adaptive=PASS fixed=PASS
+S05  practice  expected={'objective': 'FUNC_01', 'level': 1, 'action': 'practice'} adaptive=PASS fixed=PASS
+S06  practice  expected={'objective': 'FUNC_02', 'level': 3, 'action': 'practice'} adaptive=PASS fixed=PASS
+S07  practice  expected={'objective': 'LOOPS_03', 'level': 1, 'action': 'next_objective'} adaptive=PASS fixed=DIFF
+S08  practice  expected={'objective': 'COND_01', 'level': 1, 'action': 'next_objective'} adaptive=PASS fixed=PASS
+S09  practice  expected={'objective': 'COND_01', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=PASS
+S10  practice  expected={'objective': 'COND_02', 'level': 3, 'action': 'practice'} adaptive=PASS fixed=PASS
+S11  practice  expected={'objective': 'COND_04', 'level': 1, 'action': 'next_objective'} adaptive=PASS fixed=PASS
+S12  practice  expected={'objective': None, 'level': None, 'action': 'completed'} adaptive=PASS fixed=PASS
+B01  practice  expected={'objective': 'LOOPS_01', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=DIFF
+B02  practice  expected={'objective': 'FUNC_02', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=DIFF
+B03  practice  expected={'objective': 'COND_04', 'level': 3, 'action': 'practice'} adaptive=PASS fixed=DIFF
+B04  practice  expected={'objective': 'FUNC_03', 'level': 2, 'action': 'remediation'} adaptive=PASS fixed=DIFF
+B05  practice  expected={'objective': 'LOOPS_04', 'level': 2, 'action': 'practice'} adaptive=PASS fixed=PASS
+
+SUMMARY: {
+  "scenarios": 45,
+  "placement": 16,
+  "practice": 29,
+  "remediation_cases": 13,
+  "should_not_advance": 19,
+  "reference_outputs_verified": 29,
+  "shared_grader": {
+    "correct_score": 29,
+    "correct_misconception": 29,
+    "includes_annotated_feedback_rule": 29,
+    "correct_feedback_status": 29,
+    "total": 29
+  },
+  "adaptive_state": {
+    "streak_correct": 29,
+    "streak_total": 29,
+    "active_misconception_correct": 15,
+    "active_misconception_total": 15
+  },
+  "adaptive": {
+    "decision_matches": 45,
+    "decision_total": 45,
+    "decision_rate": 100.0,
+    "placement_matches": 16,
+    "practice_matches": 29,
+    "remediation_triggered": 13,
+    "unnecessary_remediation": 0,
+    "premature_advances": 0,
+    "median_placement_ms": 0.2708,
+    "median_practice_decision_ms": 0.7698
+  },
+  "baseline": {
+    "decision_matches": 23,
+    "decision_total": 45,
+    "decision_rate": 51.11,
+    "placement_matches": 11,
+    "practice_matches": 12,
+    "remediation_triggered": 0,
+    "unnecessary_remediation": 0,
+    "premature_advances": 15,
+    "median_placement_ms": 0.0836,
+    "median_practice_decision_ms": 0.0029
+  }
+}
+Raw report: /workspace/scratch/81c8cbd29dee/work/final_source/evaluation_results/adaptive_comparison_test_20261227T113356648080Z.json
+CSV: /workspace/scratch/81c8cbd29dee/work/final_source/evaluation_results/adaptive_comparison_test_20261227T113356648080Z.csv
+ALL ADAPTIVE AND SHARED GRADER CHECKS PASSED

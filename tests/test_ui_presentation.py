@@ -19,14 +19,27 @@ def main():
     html = answer_card('Your answer', '<script>alert(1)</script>\nNone', False)
     assert 'incorrect' in html and '<script>' not in html and '\nNone' in html
     assert 'correct' in answer_card('Correct answer', '42', True)
-    print('TEST 3 - ANSWER CARDS AND HTML ESCAPING: PASS')
+    partial = answer_card('Your answer', '<script>alert(1)</script>', False, partial=True)
+    assert 'class="pt-answer partial"' in partial and '<script>' not in partial
+    assert 'class="pt-answer incorrect"' in answer_card('Your answer', '0', False)
+    assert 'class="pt-answer correct"' in answer_card('Your answer', '42', True)
+    print('TEST 3 - ANSWER CARDS, PARTIAL CREDIT AND HTML ESCAPING: PASS')
     profile = SimpleNamespace(current_objective='LOOPS_01')
     a = {'profile': profile, 'exercise': SimpleNamespace(objective_id='LOOPS_01',exercise_id='a')}
     b = {**a, 'assessment': object()}
     c = {**a, 'exercise': SimpleNamespace(objective_id='LOOPS_01',exercise_id='b')}
     assert screen_identity('diagnostic') != screen_identity('learning','Learning',a)
     assert screen_identity('learning','Learning',a) == screen_identity('learning','Learning',b)
-    assert screen_identity('learning','Learning',a) != screen_identity('learning','Learning',c)
+    assert screen_identity('learning','Learning',a) == screen_identity('learning','Learning',c)
+    lesson = SimpleNamespace(objective_id='LOOPS_01', explanation='First lesson')
+    same_lesson = {**c, 'explanation': lesson}
+    assert screen_identity('learning','Learning',{**a,'explanation': lesson}) == screen_identity('learning','Learning',same_lesson)
+    changed_lesson = {**c,'explanation': SimpleNamespace(objective_id='LOOPS_01',explanation='Remediation')}
+    assert screen_identity('learning','Learning',same_lesson) != screen_identity('learning','Learning',changed_lesson)
+    changed_objective = {**c,'profile':SimpleNamespace(current_objective='LOOPS_02')}
+    assert screen_identity('learning','Learning',c) != screen_identity('learning','Learning',changed_objective)
+    feedback = {**a,'profile':SimpleNamespace(current_objective='LOOPS_02'),'assessment':SimpleNamespace(exercise_id='a')}
+    assert screen_identity('learning','Learning',a) == screen_identity('learning','Learning',feedback)
     assert screen_identity('learning','Learning',a) != screen_identity('learning','My progress',a)
     print('TEST 4 - SCROLL RESET SCREEN IDENTITIES: PASS')
     print('Passed: 4/4 test groups')

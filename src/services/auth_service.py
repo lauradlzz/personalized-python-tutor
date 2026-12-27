@@ -184,3 +184,7 @@ class AuthService:
 
     def submit_answer(self, token: str, exercise_id: str, answer: str):
         return self._sessions.submit_answer(self._learning_account(token).student_id, exercise_id, answer)
+
+
+    def replace_open_exercise(self, token: str, exercise_id: str):
+        return self._sessions.replace_open_exercise(self._learning_account(token).student_id, exercise_id)
