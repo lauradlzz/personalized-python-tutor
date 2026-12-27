@@ -181,14 +181,3 @@ A fresh clone starts without any learner accounts or progress. The application c
 The current curriculum covers three Python chapters and the initial diagnostic has only two questions per objective. The progression rules have not been validated in an educational study. The evaluation uses synthetic learner checkpoints and limited user testing, so it demonstrates technical decision agreement rather than improved learning or long-term retention.
 
 Future work includes more Python topics, adaptive diagnostics, safe execution of student-written code, reliable open-answer assessment, spaced revision, a speaking avatar and a controlled study with learners.
-
-## References
-
-- [Python documentation](https://docs.python.org/3/tutorial/controlflow.html)
-- [Ollama](https://docs.ollama.com/quickstart)
-- [Qwen3:1.7B](https://ollama.com/library/qwen3:1.7b) and [nomic-embed-text](https://ollama.com/library/nomic-embed-text)
-- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
-- [ChromaDB](https://docs.trychroma.com/docs/overview/introduction)
-- [Pydantic](https://docs.pydantic.dev/docs/validation/latest/get-started/)
-- [SQLite](https://www.sqlite.org/docs.html)
-- [Streamlit](https://docs.streamlit.io/)
